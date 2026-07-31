@@ -1,13 +1,13 @@
 {
-  "name": "SenXYZ Music",
-  "short_name": "SenXYZ Music",
-  "description": "SenXYZ Music - Streaming Musik YouTube dengan Lirik",
+  "name": "SenxyzMusic",
+  "short_name": "SenxyzMusic",
+  "description": "SenxyzMusic - Streaming Musik YouTube dengan Lirik",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#FFFFFF",
-  "theme_color": "#FFFFFF",
+  "background_color": "#121212",
+  "theme_color": "#121212",
   "icons": [
     {
       "src": "/logo.png",

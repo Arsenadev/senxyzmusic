@@ -24,26 +24,21 @@ var Home = {
     render() {
         var chipsHtml = Home.categories.map(function(c, idx) {
             var isActive = (Home.activeCategory === c.name) || (!Home.activeCategory && c.name === 'Semua');
-            var rotClass = ['chip-r1','chip-r2','chip-r3','chip-r0'][idx % 4];
-            var iconBg = ['#FF5714','#5C34DC','#1FE356','#FF5714'][idx % 4];
-            var iconColor = (iconBg === '#1FE356') ? '#12100C' : '#FFFFFF';
-            return '<button onclick="Home.selectCategory(\'' + c.name + '\')" class="chip-sticker ' + rotClass + (isActive ? ' active' : '') + ' px-3.5 py-2 text-xs whitespace-nowrap flex items-center gap-2 cursor-pointer shrink-0 font-bold ' + (isActive ? 'text-white' : 'text-black') + '">' +
-                (c.icon ? '<span class="icon-badge-pin" style="background:' + iconBg + '; color:' + iconColor + ';"><i data-lucide="' + c.icon + '" class="w-2.5 h-2.5"></i></span>' : '') +
+            return '<button onclick="Home.selectCategory(\'' + c.name + '\')" class="chip-sticker px-4 py-2 text-xs whitespace-nowrap flex items-center gap-1.5 cursor-pointer shrink-0 font-bold' + (isActive ? ' active' : '') + ' ' + (isActive ? 'text-white' : 'text-white') + '">' +
+                (c.icon ? '<i data-lucide="' + c.icon + '" class="w-3.5 h-3.5"></i>' : '') +
                 '<span>' + es(c.name) + '</span>' +
             '</button>';
         }).join('');
 
         gid('view-home').innerHTML = `
-        <div class="glass-pane border-b border-black/10 pt-12 pb-3 px-4 sticky top-0 z-20 bg-[#FFFFFF]/92 relative overflow-hidden">
-            <svg class="sticker-star" style="top:8px; right:78px; width:22px; height:22px;" viewBox="0 0 24 24" fill="#FF5714"><path d="M12 0l2.9 8.1L23 9l-6.5 5.6L18.5 23 12 18.3 5.5 23l2-8.4L1 9l8.1-.9z"/></svg>
-            <svg class="sticker-plus" style="top:44px; right:36px; width:14px; height:14px; transform:rotate(12deg);" viewBox="0 0 24 24" fill="#5C34DC"><path d="M10 0h4v10h10v4H14v10h-4V14H0v-4h10z"/></svg>
+        <div class="glass-pane border-b border-white/10 pt-12 pb-3 px-4 sticky top-0 z-20 bg-[#121212]/92 relative overflow-hidden">
             <div class="flex justify-between items-center mb-3">
                 <div>
-                    <h1 class="text-2xl md:text-3xl font-black chrome-text" style="transform:rotate(-1deg); display:inline-block;">SenXYZ Music</h1>
-                    <p class="text-[#6B6558] text-xs mt-0.5">Rekomendasi musik buat kamu</p>
+                    <h1 class="text-2xl md:text-3xl font-black chrome-text">SenxyzMusic</h1>
+                    <p class="text-[#B3B3B3] text-xs mt-0.5">Rekomendasi musik buat kamu</p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button onclick="Home.refresh()" class="glass glass-hover rounded-full p-2.5 text-[#6B6558] hover:text-black active:scale-90 transition-all" title="Muat Ulang">
+                    <button onclick="Home.refresh()" class="glass glass-hover rounded-full p-2.5 text-[#B3B3B3] hover:text-white active:scale-90 transition-all" title="Muat Ulang">
                         <i data-lucide="refresh-cw" class="w-4 h-4"></i>
                     </button>
                 </div>
@@ -111,8 +106,7 @@ var Home = {
                 bar.querySelectorAll('.chip-sticker').forEach(function(btn, i) {
                     var c = Home.categories[i];
                     var isAct = (c && c.name === 'Semua');
-                    var rotClass = ['chip-r1','chip-r2','chip-r3','chip-r0'][i % 4];
-                    btn.className = 'chip-sticker ' + rotClass + (isAct ? ' active' : '') + ' px-3.5 py-2 text-xs whitespace-nowrap flex items-center gap-2 cursor-pointer shrink-0 font-bold ' + (isAct ? 'text-white' : 'text-black');
+                    btn.className = 'chip-sticker px-4 py-2 text-xs whitespace-nowrap flex items-center gap-1.5 cursor-pointer shrink-0 font-bold' + (isAct ? ' active' : '') + ' ' + (isAct ? 'text-white' : 'text-white');
                 });
             }
             var defView = gid('home-default-view'), catView = gid('home-category-view');
@@ -130,8 +124,7 @@ var Home = {
             bar.querySelectorAll('.chip-sticker').forEach(function(btn, i) {
                 var c = Home.categories[i];
                 var isAct = (c && c.name === catName);
-                var rotClass = ['chip-r1','chip-r2','chip-r3','chip-r0'][i % 4];
-                btn.className = 'chip-sticker ' + rotClass + (isAct ? ' active' : '') + ' px-3.5 py-2 text-xs whitespace-nowrap flex items-center gap-2 cursor-pointer shrink-0 font-bold ' + (isAct ? 'text-white' : 'text-black');
+                btn.className = 'chip-sticker px-4 py-2 text-xs whitespace-nowrap flex items-center gap-1.5 cursor-pointer shrink-0 font-bold' + (isAct ? ' active' : '') + ' ' + (isAct ? 'text-white' : 'text-white');
             });
         }
 
@@ -144,18 +137,18 @@ var Home = {
         if (catView) {
             catView.style.display = 'block';
             catView.innerHTML = `
-            <div class="mb-4 flex justify-between items-center bg-black/5 p-3.5 rounded-2xl border border-black/20 animate-pulse">
+            <div class="mb-4 flex justify-between items-center bg-white/10 p-3.5 rounded-2xl border border-white/15 animate-pulse">
                 <div class="flex items-center gap-2">
-                    <span class="text-xs text-[#6B6558]">Kategori:</span>
-                    <span class="font-bold text-sm text-black">${es(catName)}</span>
+                    <span class="text-xs text-[#B3B3B3]">Kategori:</span>
+                    <span class="font-bold text-sm text-white">${es(catName)}</span>
                 </div>
-                <button onclick="Home.selectCategory('Semua')" class="text-xs px-3 py-1.5 rounded-full bg-black/5 hover:bg-black/10 text-[#6B6558] hover:text-black transition-all flex items-center gap-1">
+                <button onclick="Home.selectCategory('Semua')" class="text-xs px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/10 text-[#B3B3B3] hover:text-white transition-all flex items-center gap-1">
                     <i data-lucide="x" class="w-3.5 h-3.5"></i> Reset
                 </button>
             </div>
             <div class="text-center py-12">
-                <div class="w-10 h-10 border-3 border-black border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
-                <p class="text-xs text-[#6B6558] animate-pulse">Memuat musik ${es(catName)}...</p>
+                <div class="w-10 h-10 border-3 border-white/20 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
+                <p class="text-xs text-[#B3B3B3] animate-pulse">Memuat musik ${es(catName)}...</p>
             </div>`;
             lucide.createIcons();
         }
@@ -222,31 +215,31 @@ var Home = {
 
                 var playIconHtml = '';
                 if (isLoad) {
-                    playIconHtml = '<div class="w-7 h-7 rounded-full btn-chrome flex items-center justify-center shrink-0 ml-auto"><div class="w-3.5 h-3.5 border-2 border-black border-t-transparent rounded-full animate-spin"></div></div>';
+                    playIconHtml = '<div class="w-7 h-7 rounded-full btn-chrome flex items-center justify-center shrink-0 ml-auto"><div class="w-3.5 h-3.5 border-2 border-white/20 border-t-transparent rounded-full animate-spin"></div></div>';
                 } else if (isPlay) {
                     playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center shrink-0 ml-auto  shadow-white/30 ring-2 ring-black scale-105"><div class="flex items-end justify-center gap-[2px] w-3.5 h-3.5 pb-0.5"><span class="w-[2px] bg-black rounded-full animate-eq-1"></span><span class="w-[2px] bg-black rounded-full animate-eq-2"></span><span class="w-[2px] bg-black rounded-full animate-eq-3"></span></div></div>';
                 } else if (isCur) {
-                    playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center shrink-0 ml-auto border border-black"><i data-lucide="pause" class="w-3.5 h-3.5 fill-current"></i></div>';
+                    playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center shrink-0 ml-auto border border-white/20"><i data-lucide="pause" class="w-3.5 h-3.5 fill-current"></i></div>';
                 } else {
-                    playIconHtml = '<div class="w-7 h-7 rounded-full bg-black/5 group-hover:bg-black/10 flex items-center justify-center shrink-0 ml-auto text-black transition-all"><i data-lucide="play" class="w-3.5 h-3.5 fill-current ml-0.5"></i></div>';
+                    playIconHtml = '<div class="w-7 h-7 rounded-full bg-white/10 group-hover:bg-white/10 flex items-center justify-center shrink-0 ml-auto text-white transition-all"><i data-lucide="play" class="w-3.5 h-3.5 fill-current ml-0.5"></i></div>';
                 }
 
-                var cardBg = isPlay ? 'bg-black/8 border border-white/40  shadow-white/5' : (isCur ? 'bg-black/5 border border-black/30' : 'glass glass-hover');
+                var cardBg = isPlay ? 'bg-white/10 border border-white/40  shadow-white/5' : (isCur ? 'bg-white/10 border border-white/20' : 'glass glass-hover');
 
                 return '<div onclick="PK(\'homecat\','+i+')" class="home-cat-card group '+cardBg+' rounded-xl flex items-center gap-3 p-2.5 cursor-pointer active:scale-95 transition-all animate-card-up" style="animation-delay:'+Math.min(i*30, 450)+'ms">'+
                     '<img src="'+t.cover+'" class="w-12 h-12 rounded-lg object-cover shadow-md shrink-0" onerror="this.src=\''+FI+'\'" />'+
-                    '<div class="truncate flex-1 min-w-0"><h3 class="font-bold text-sm truncate '+(isCur?'text-black font-black':'text-black/90')+'">'+es(t.title)+'</h3><p class="text-[#6B6558] text-xs truncate mt-0.5">'+es(t.artist)+'</p></div>'+
+                    '<div class="truncate flex-1 min-w-0"><h3 class="font-bold text-sm truncate '+(isCur?'text-white font-black':'text-white/90')+'">'+es(t.title)+'</h3><p class="text-[#B3B3B3] text-xs truncate mt-0.5">'+es(t.artist)+'</p></div>'+
                     '<div class="ml-auto">'+playIconHtml+'</div>'+
                 '</div>';
             }).join('');
         } else {
-            songsHtml = '<p class="text-center text-black/70 text-sm py-8 col-span-2">Tidak ada lagu ditemukan untuk kategori ini</p>';
+            songsHtml = '<p class="text-center text-white/70 text-sm py-8 col-span-2">Tidak ada lagu ditemukan untuk kategori ini</p>';
         }
 
         var plistHtml = '';
         if (S.hcp && S.hcp.length > 0) {
             plistHtml = S.hcp.slice(0, 10).map(function(p, i) {
-                return '<div onclick="Album.open(\''+p.id+'\', \''+(p.cover||FI)+'\')" class="flex-shrink-0 w-36 cursor-pointer active:scale-95 animate-card-left" style="animation-delay:'+Math.min(i*40, 400)+'ms"><div class="w-36 h-36 mb-2 relative rounded-xl overflow-hidden glass-edge "><img src="'+(p.cover||FI)+'" class="w-full h-full object-cover" onerror="this.src=\''+FI+'\'" /></div><h3 class="font-semibold text-xs truncate">'+es(p.title)+'</h3><p class="text-black/70 text-[10px] truncate mt-0.5">'+es(p.artist)+'</p></div>';
+                return '<div onclick="Album.open(\''+p.id+'\', \''+(p.cover||FI)+'\')" class="flex-shrink-0 w-36 cursor-pointer active:scale-95 animate-card-left" style="animation-delay:'+Math.min(i*40, 400)+'ms"><div class="w-36 h-36 mb-2 relative rounded-xl overflow-hidden glass-edge "><img src="'+(p.cover||FI)+'" class="w-full h-full object-cover" onerror="this.src=\''+FI+'\'" /></div><h3 class="font-semibold text-xs truncate">'+es(p.title)+'</h3><p class="text-white/70 text-[10px] truncate mt-0.5">'+es(p.artist)+'</p></div>';
             }).join('');
         }
 
@@ -259,12 +252,12 @@ var Home = {
 
         catView.innerHTML = `
         <div class="space-y-6 pb-6 animate-card-up">
-            <div class="flex justify-between items-center bg-black/5 p-3.5 rounded-2xl border border-black/20">
+            <div class="flex justify-between items-center bg-white/10 p-3.5 rounded-2xl border border-white/15">
                 <div class="flex items-center gap-2">
-                    <span class="text-xs text-[#6B6558]">Kategori:</span>
-                    <span class="font-bold text-sm text-black bg-black/5 px-3 py-1 rounded-full border border-black/25">${es(catName)}</span>
+                    <span class="text-xs text-[#B3B3B3]">Kategori:</span>
+                    <span class="font-bold text-sm text-white bg-white/10 px-3 py-1 rounded-full border border-white/15">${es(catName)}</span>
                 </div>
-                <button onclick="Home.selectCategory('Semua')" class="text-xs px-3.5 py-1.5 rounded-full btn-chrome text-black hover:text-black transition-all flex items-center gap-1 active:scale-95">
+                <button onclick="Home.selectCategory('Semua')" class="text-xs px-3.5 py-1.5 rounded-full btn-chrome text-white hover:text-white transition-all flex items-center gap-1 active:scale-95">
                     <i data-lucide="x" class="w-3.5 h-3.5"></i> Reset / Semua
                 </button>
             </div>
@@ -301,17 +294,17 @@ var Home = {
         var g = gid('home-grid'), s = gid('home-scroll'), a = gid('home-artists');
         if (g) {
             g.innerHTML = Array(6).fill(0).map(function() {
-                return '<div class="glass rounded-xl flex items-center gap-3 p-2 animate-pulse"><div class="w-14 h-14 rounded-lg bg-black/5"></div><div class="flex-grow space-y-2"><div class="h-3.5 bg-black/5 rounded w-3/4"></div><div class="h-2.5 bg-black/5 rounded w-1/2"></div></div></div>';
+                return '<div class="glass rounded-xl flex items-center gap-3 p-2 animate-pulse"><div class="w-14 h-14 rounded-lg bg-white/10"></div><div class="flex-grow space-y-2"><div class="h-3.5 bg-white/10 rounded w-3/4"></div><div class="h-2.5 bg-white/10 rounded w-1/2"></div></div></div>';
             }).join('');
         }
         if (s) {
             s.innerHTML = Array(4).fill(0).map(function() {
-                return '<div class="flex-shrink-0 w-40 animate-pulse"><div class="w-40 h-40 mb-2 rounded-xl bg-black/5"></div><div class="h-3.5 bg-black/5 rounded w-3/4 mb-1"></div><div class="h-2.5 bg-black/5 rounded w-1/2"></div></div>';
+                return '<div class="flex-shrink-0 w-40 animate-pulse"><div class="w-40 h-40 mb-2 rounded-xl bg-white/10"></div><div class="h-3.5 bg-white/10 rounded w-3/4 mb-1"></div><div class="h-2.5 bg-white/10 rounded w-1/2"></div></div>';
             }).join('');
         }
         if (a) {
             a.innerHTML = Array(4).fill(0).map(function() {
-                return '<div class="flex-shrink-0 w-32 animate-pulse"><div class="w-32 h-32 mb-2 rounded-full bg-black/5"></div><div class="h-3.5 bg-black/5 rounded w-3/4 mx-auto mb-1"></div></div>';
+                return '<div class="flex-shrink-0 w-32 animate-pulse"><div class="w-32 h-32 mb-2 rounded-full bg-white/10"></div><div class="h-3.5 bg-white/10 rounded w-3/4 mx-auto mb-1"></div></div>';
             }).join('');
         }
     },
@@ -396,15 +389,15 @@ var Home = {
 
             var playIconHtml = '';
             if (isLoad) {
-                playIconHtml = '<div class="w-7 h-7 rounded-full btn-chrome flex items-center justify-center shrink-0 ml-auto"><div class="w-3.5 h-3.5 border-2 border-black border-t-transparent rounded-full animate-spin"></div></div>';
+                playIconHtml = '<div class="w-7 h-7 rounded-full btn-chrome flex items-center justify-center shrink-0 ml-auto"><div class="w-3.5 h-3.5 border-2 border-white/20 border-t-transparent rounded-full animate-spin"></div></div>';
             } else if (isPlay) {
                 playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center shrink-0 ml-auto  shadow-white/30 ring-2 ring-black scale-105"><div class="flex items-end justify-center gap-[2px] w-3.5 h-3.5 pb-0.5"><span class="w-[2px] bg-black rounded-full animate-eq-1"></span><span class="w-[2px] bg-black rounded-full animate-eq-2"></span><span class="w-[2px] bg-black rounded-full animate-eq-3"></span></div></div>';
             } else if (isCur) {
-                playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center shrink-0 ml-auto border border-black"><i data-lucide="pause" class="w-3.5 h-3.5 fill-current"></i></div>';
+                playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center shrink-0 ml-auto border border-white/20"><i data-lucide="pause" class="w-3.5 h-3.5 fill-current"></i></div>';
             }
 
-            var cardBg = isPlay ? 'bg-black/8 border border-white/40  shadow-white/5' : (isCur ? 'bg-black/5 border border-black/30' : 'glass glass-hover');
-            var textStyle = isCur ? 'text-black font-black' : '';
+            var cardBg = isPlay ? 'bg-white/10 border border-white/40  shadow-white/5' : (isCur ? 'bg-white/10 border border-white/20' : 'glass glass-hover');
+            var textStyle = isCur ? 'text-white font-black' : '';
 
             return '<div onclick="PK(\'home1\','+i+')" class="home-grid-card '+cardBg+' rounded-xl flex items-center gap-3 p-2 cursor-pointer active:scale-95 transition-all animate-stagger" style="animation-delay:'+(i*50)+'ms">'+
                 '<img src="'+t.cover+'" class="w-14 h-14 rounded-lg object-cover  shrink-0" onerror="this.src=\''+FI+'\'" />'+
@@ -417,14 +410,14 @@ var Home = {
         var plHtml = '';
 
         pls.forEach(function(p, i) {
-            plHtml += '<div onclick="Library.open(\''+p.id+'\')" class="flex-shrink-0 w-40 cursor-pointer active:scale-95 animate-stagger" style="animation-delay:'+(i*50)+'ms"><div class="w-40 h-40 mb-2 relative rounded-xl overflow-hidden glass-edge"><img src="'+(p.image||(p.songs.length>0?p.songs[0].cover:FI))+'" class="w-full h-full object-cover" onerror="this.src=\''+FI+'\'" /><div class="absolute bottom-2 right-2 btn-chrome rounded-full p-3 opacity-0 hover:opacity-100 transition-all  shadow-black/40"><i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i></div></div><h3 class="font-semibold text-sm truncate">'+es(p.name)+'</h3><p class="text-black/70 text-xs truncate mt-1">'+p.songs.length+' lagu</p></div>';
+            plHtml += '<div onclick="Library.open(\''+p.id+'\')" class="flex-shrink-0 w-40 cursor-pointer active:scale-95 animate-stagger" style="animation-delay:'+(i*50)+'ms"><div class="w-40 h-40 mb-2 relative rounded-xl overflow-hidden glass-edge"><img src="'+(p.image||(p.songs.length>0?p.songs[0].cover:FI))+'" class="w-full h-full object-cover" onerror="this.src=\''+FI+'\'" /><div class="absolute bottom-2 right-2 btn-chrome rounded-full p-3 opacity-0 hover:opacity-100 transition-all  shadow-black/40"><i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i></div></div><h3 class="font-semibold text-sm truncate">'+es(p.name)+'</h3><p class="text-white/70 text-xs truncate mt-1">'+p.songs.length+' lagu</p></div>';
         });
 
-        plHtml += '<div onclick="if(typeof Library !== \'undefined\') Library.createNew()" class="flex-shrink-0 w-40 cursor-pointer active:scale-95 flex flex-col"><div class="w-40 h-40 mb-2 relative rounded-xl overflow-hidden glass flex flex-col items-center justify-center border border-dashed border-black/25 hover:border-white/40"><i data-lucide="plus" class="w-8 h-8 text-black/70"></i><span class="text-xs text-black/70 mt-2">Buat Playlist</span></div><h3 class="font-semibold text-sm truncate text-black/70">Buat Baru</h3></div>';
+        plHtml += '<div onclick="if(typeof Library !== \'undefined\') Library.createNew()" class="flex-shrink-0 w-40 cursor-pointer active:scale-95 flex flex-col"><div class="w-40 h-40 mb-2 relative rounded-xl overflow-hidden glass flex flex-col items-center justify-center border border-dashed border-white/15 hover:border-white/40"><i data-lucide="plus" class="w-8 h-8 text-white/70"></i><span class="text-xs text-white/70 mt-2">Buat Playlist</span></div><h3 class="font-semibold text-sm truncate text-white/70">Buat Baru</h3></div>';
 
         if (S.hp && S.hp.length > 0) {
             S.hp.slice(0, 8).forEach(function(p, i) {
-                plHtml += '<div onclick="Album.open(\''+p.id+'\', \''+(p.cover||FI)+'\')" class="flex-shrink-0 w-40 cursor-pointer active:scale-95 animate-stagger" style="animation-delay:'+((i+pls.length+1)*50)+'ms"><div class="w-40 h-40 mb-2 relative rounded-xl overflow-hidden glass-edge"><img src="'+(p.cover||FI)+'" class="w-full h-full object-cover" onerror="this.src=\''+FI+'\'" /></div><h3 class="font-semibold text-sm truncate">'+es(p.title)+'</h3><p class="text-black/70 text-xs truncate mt-1">'+es(p.artist)+'</p></div>';
+                plHtml += '<div onclick="Album.open(\''+p.id+'\', \''+(p.cover||FI)+'\')" class="flex-shrink-0 w-40 cursor-pointer active:scale-95 animate-stagger" style="animation-delay:'+((i+pls.length+1)*50)+'ms"><div class="w-40 h-40 mb-2 relative rounded-xl overflow-hidden glass-edge"><img src="'+(p.cover||FI)+'" class="w-full h-full object-cover" onerror="this.src=\''+FI+'\'" /></div><h3 class="font-semibold text-sm truncate">'+es(p.title)+'</h3><p class="text-white/70 text-xs truncate mt-1">'+es(p.artist)+'</p></div>';
             });
         }
 
@@ -470,19 +463,19 @@ var Home = {
 
                 var playIconHtml = '';
                 if (isLoad) {
-                    playIconHtml = '<div class="w-7 h-7 rounded-full btn-chrome flex items-center justify-center shrink-0 ml-auto"><div class="w-3.5 h-3.5 border-2 border-black border-t-transparent rounded-full animate-spin"></div></div>';
+                    playIconHtml = '<div class="w-7 h-7 rounded-full btn-chrome flex items-center justify-center shrink-0 ml-auto"><div class="w-3.5 h-3.5 border-2 border-white/20 border-t-transparent rounded-full animate-spin"></div></div>';
                 } else if (isPlay) {
                     playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center shrink-0 ml-auto  shadow-white/30 ring-2 ring-black scale-105"><div class="flex items-end justify-center gap-[2px] w-3.5 h-3.5 pb-0.5"><span class="w-[2px] bg-black rounded-full animate-eq-1"></span><span class="w-[2px] bg-black rounded-full animate-eq-2"></span><span class="w-[2px] bg-black rounded-full animate-eq-3"></span></div></div>';
                 } else if (isCur) {
-                    playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center shrink-0 ml-auto border border-black"><i data-lucide="pause" class="w-3.5 h-3.5 fill-current"></i></div>';
+                    playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center shrink-0 ml-auto border border-white/20"><i data-lucide="pause" class="w-3.5 h-3.5 fill-current"></i></div>';
                 }
 
-                var cardBg = isPlay ? 'bg-black/8 border border-white/40  shadow-white/5' : (isCur ? 'bg-black/5 border border-black/30' : 'glass glass-hover');
+                var cardBg = isPlay ? 'bg-white/10 border border-white/40  shadow-white/5' : (isCur ? 'bg-white/10 border border-white/20' : 'glass glass-hover');
                 el.className = 'home-grid-card ' + cardBg + ' rounded-xl flex items-center gap-3 p-2 cursor-pointer active:scale-95 transition-all';
 
                 var titleEl = el.querySelector('.home-grid-title');
                 if (titleEl) {
-                    titleEl.className = 'home-grid-title font-bold text-sm line-clamp-2 min-w-0 flex-1 ' + (isCur ? 'text-black font-black' : '');
+                    titleEl.className = 'home-grid-title font-bold text-sm line-clamp-2 min-w-0 flex-1 ' + (isCur ? 'text-white font-black' : '');
                 }
                 var iconWrap = el.querySelector('.home-grid-icon');
                 if (iconWrap) {
@@ -514,21 +507,21 @@ var Home = {
 
             var playIconHtml = '';
             if (isLoad) {
-                playIconHtml = '<div class="w-7 h-7 rounded-full btn-chrome flex items-center justify-center shrink-0 ml-auto"><div class="w-3.5 h-3.5 border-2 border-black border-t-transparent rounded-full animate-spin"></div></div>';
+                playIconHtml = '<div class="w-7 h-7 rounded-full btn-chrome flex items-center justify-center shrink-0 ml-auto"><div class="w-3.5 h-3.5 border-2 border-white/20 border-t-transparent rounded-full animate-spin"></div></div>';
             } else if (isPlay) {
                 playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center shrink-0 ml-auto  shadow-white/30 ring-2 ring-black scale-105"><div class="flex items-end justify-center gap-[2px] w-3.5 h-3.5 pb-0.5"><span class="w-[2px] bg-black rounded-full animate-eq-1"></span><span class="w-[2px] bg-black rounded-full animate-eq-2"></span><span class="w-[2px] bg-black rounded-full animate-eq-3"></span></div></div>';
             } else if (isCur) {
-                playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center shrink-0 ml-auto border border-black"><i data-lucide="pause" class="w-3.5 h-3.5 fill-current"></i></div>';
+                playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center shrink-0 ml-auto border border-white/20"><i data-lucide="pause" class="w-3.5 h-3.5 fill-current"></i></div>';
             } else {
-                playIconHtml = '<div class="w-7 h-7 rounded-full bg-black/5 group-hover:bg-black/10 flex items-center justify-center shrink-0 ml-auto text-black transition-all"><i data-lucide="play" class="w-3.5 h-3.5 fill-current ml-0.5"></i></div>';
+                playIconHtml = '<div class="w-7 h-7 rounded-full bg-white/10 group-hover:bg-white/10 flex items-center justify-center shrink-0 ml-auto text-white transition-all"><i data-lucide="play" class="w-3.5 h-3.5 fill-current ml-0.5"></i></div>';
             }
 
-            var cardBg = isPlay ? 'bg-black/8 border border-white/40  shadow-white/5' : (isCur ? 'bg-black/5 border border-black/30' : 'glass glass-hover');
+            var cardBg = isPlay ? 'bg-white/10 border border-white/40  shadow-white/5' : (isCur ? 'bg-white/10 border border-white/20' : 'glass glass-hover');
             el.className = 'home-cat-card group ' + cardBg + ' rounded-xl flex items-center gap-3 p-2.5 cursor-pointer active:scale-95 transition-all';
 
             var titleEl = el.querySelector('h3');
             if (titleEl) {
-                titleEl.className = 'font-bold text-sm truncate ' + (isCur ? 'text-black font-black' : 'text-black/90');
+                titleEl.className = 'font-bold text-sm truncate ' + (isCur ? 'text-white font-black' : 'text-white/90');
             }
             var iconWrap = el.children[el.children.length - 1];
             if (iconWrap) {

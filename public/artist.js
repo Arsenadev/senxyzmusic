@@ -1,13 +1,13 @@
 var Artist={
     init(){
         gid('artist-container').innerHTML=`
-        <div id="artist-modal" class="fixed inset-0 bg-[#FFFFFF] flex flex-col z-30" style="display:none; animation: slideUp 0.3s ease-out forwards;">
+        <div id="artist-modal" class="fixed inset-0 bg-[#121212] flex flex-col z-30" style="display:none; animation: slideUp 0.3s ease-out forwards;">
             <div class="flex items-center gap-3 p-4 pt-safe bg-transparent absolute top-0 left-0 w-full z-[100] transition-all" id="artist-header">
-                <button onclick="Artist.close()" class="glass glass-hover rounded-full text-white p-3 active:scale-90 shadow-md bg-black/60 border-black"><i data-lucide="arrow-left" class="w-6 h-6"></i></button>
-                <h1 id="artist-name" class="text-xl font-black text-black truncate opacity-0 transition-opacity">Artist</h1>
+                <button onclick="Artist.close()" class="glass glass-hover rounded-full text-white p-3 active:scale-90 shadow-md bg-black/60 border-white/20"><i data-lucide="arrow-left" class="w-6 h-6"></i></button>
+                <h1 id="artist-name" class="text-xl font-black text-white truncate opacity-0 transition-opacity">Artist</h1>
             </div>
             <div class="flex-1 overflow-y-auto hide-scrollbar pb-36 relative" id="artist-content" onscroll="Artist.handleScroll()">
-                <p class="text-center text-[#6B6558] mt-32">Memuat...</p>
+                <p class="text-center text-[#B3B3B3] mt-32">Memuat...</p>
             </div>
         </div>`;
         lucide.createIcons();
@@ -18,7 +18,7 @@ var Artist={
         const n = gid('artist-name');
         if (!h) return;
         if (c.scrollTop > 50) {
-            h.style.background = 'rgba(255, 253, 248, 0.92)';
+            h.style.background = 'rgba(18, 18, 18, 0.92)';
             ;
             if(n) n.style.opacity = '1';
         } else {
@@ -41,7 +41,7 @@ var Artist={
         gid('artist-content').innerHTML = `
         <div class="relative w-full aspect-square max-h-[40vh] overflow-hidden -mt-16 mb-6">
             <img src="${tImg}" class="w-full h-full object-cover opacity-50" onerror="this.src='${FI}'" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#12100C] to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#121212] to-transparent"></div>
             <div class="absolute bottom-6 left-6 right-6 flex flex-col justify-end items-center text-center">
                 <img src="${tImg}" class="w-24 h-24 rounded-full mb-3 object-cover border-2 border-white" onerror="this.src='${FI}'" />
                 <h2 class="text-2xl font-black text-white drop-shadow-md">${es(name || 'Artist')}</h2>
@@ -49,7 +49,7 @@ var Artist={
         </div>
         <div id="artist-inner-content">
             <div class="flex justify-center mt-12">
-                <div class="w-8 h-8 border-3 border-black/20 border-t-black rounded-full animate-spin"></div>
+                <div class="w-8 h-8 border-3 border-white/15 border-t-black rounded-full animate-spin"></div>
             </div>
         </div>`;
 
@@ -70,7 +70,7 @@ var Artist={
                 var fullHtml = `
                 <div class="relative w-full aspect-square max-h-[50vh] overflow-hidden -mt-20 mb-6">
                     <img src="${headerImg}" class="w-full h-full object-cover" onerror="this.src='${FI}'" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#12100C] via-[#12100C]/60 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/60 to-transparent"></div>
                     <div class="absolute bottom-6 left-6 right-6 flex flex-col justify-end items-center text-center">
                         <img src="${headerImg}" class="artist-photo mb-4" onerror="this.src='${FI}'" />
                         <h2 class="text-3xl md:text-5xl font-black text-white drop-shadow-md">${es(a.name)}</h2>
@@ -83,7 +83,7 @@ var Artist={
                 // TOP SONGS
                 if(a.topSongs&&a.topSongs.length>0){
                     Artist.currentArtistData = a;
-                    html+='<div class="mb-6"><h3 class="font-bold text-sm text-[#6B6558] uppercase tracking-wider mb-3 px-4">Lagu Teratas</h3><div id="artist-songs-list" class="space-y-1 px-2">';
+                    html+='<div class="mb-6"><h3 class="font-bold text-sm text-[#B3B3B3] uppercase tracking-wider mb-3 px-4">Lagu Teratas</h3><div id="artist-songs-list" class="space-y-1 px-2">';
                     a.topSongs.slice(0,10).forEach(function(s,i){
                         var im=FI;
                         if(s.thumbnails && s.thumbnails.length > 0) {
@@ -102,29 +102,29 @@ var Artist={
                         var numHtml = '';
                         var btnIcon = '';
                         if (isLoad) {
-                            numHtml = '<div class="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin mx-auto"></div>';
-                            btnIcon = '<div class="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin"></div>';
+                            numHtml = '<div class="w-4 h-4 border-2 border-white/20 border-t-transparent rounded-full animate-spin mx-auto"></div>';
+                            btnIcon = '<div class="w-4 h-4 border-2 border-white/20 border-t-transparent rounded-full animate-spin"></div>';
                         } else if (isPlay) {
                             numHtml = '<div class="flex items-end justify-center gap-[2px] w-4 h-4 pb-0.5 mx-auto"><span class="w-[2px] bg-white rounded-full animate-eq-1"></span><span class="w-[2px] bg-white rounded-full animate-eq-2"></span><span class="w-[2px] bg-white rounded-full animate-eq-3"></span></div>';
                             btnIcon = '<div class="flex items-end justify-center gap-[2px] w-4 h-4 pb-0.5"><span class="w-[2px] bg-white rounded-full animate-eq-1"></span><span class="w-[2px] bg-white rounded-full animate-eq-2"></span><span class="w-[2px] bg-white rounded-full animate-eq-3"></span></div>';
                         } else if (isCur) {
-                            numHtml = '<i data-lucide="pause" class="w-4 h-4 text-black fill-current mx-auto"></i>';
-                            btnIcon = '<i data-lucide="pause" class="w-5 h-5 text-black fill-current"></i>';
+                            numHtml = '<i data-lucide="pause" class="w-4 h-4 text-white fill-current mx-auto"></i>';
+                            btnIcon = '<i data-lucide="pause" class="w-5 h-5 text-white fill-current"></i>';
                         } else {
                             numHtml = (i + 1);
-                            btnIcon = '<i data-lucide="play" class="w-5 h-5 text-black/70 group-hover:text-black fill-current"></i>';
+                            btnIcon = '<i data-lucide="play" class="w-5 h-5 text-white/70 group-hover:text-white fill-current"></i>';
                         }
 
-                        var rowBg = isPlay ? 'bg-black/8 border border-black/30 shadow-md' : (isCur ? 'bg-black/5 border border-black/25' : 'hover:bg-black/5 border border-transparent');
-                        var titleClass = isCur ? 'text-black font-bold' : 'text-black/90 font-medium';
+                        var rowBg = isPlay ? 'bg-white/10 border border-white/20 shadow-md' : (isCur ? 'bg-white/10 border border-white/15' : 'hover:bg-white/10 border border-transparent');
+                        var titleClass = isCur ? 'text-white font-bold' : 'text-white/90 font-medium';
 
                         html+=`
                         <div onclick="Artist.play('${s.videoId}','${esJs(s.title)}','${esJs(s.artist||a.name)}','${esJs(im)}')" class="flex items-center gap-3 p-3 rounded-xl cursor-pointer active:scale-[0.98] transition-all group ${rowBg}">
-                            <span class="text-black/70 w-6 text-center text-sm group-hover:text-black shrink-0">${numHtml}</span>
+                            <span class="text-white/70 w-6 text-center text-sm group-hover:text-white shrink-0">${numHtml}</span>
                             <img src="${im}" class="w-12 h-12 rounded-lg object-cover shadow-md shrink-0" onerror="this.src='${FI}'" />
                             <div class="flex-1 min-w-0 truncate">
                                 <p class="text-sm truncate transition-colors ${titleClass}">${es(s.title)}</p>
-                                <p class="text-black/70 text-xs truncate">${es(s.artist||a.name)}</p>
+                                <p class="text-white/70 text-xs truncate">${es(s.artist||a.name)}</p>
                             </div>
                             <div class="shrink-0 p-1">${btnIcon}</div>
                         </div>`;
@@ -134,7 +134,7 @@ var Artist={
                 
                 // TOP ALBUMS
                 if(a.topAlbums&&a.topAlbums.length>0){
-                    html+='<div class="mb-6"><h3 class="font-bold text-sm text-[#6B6558] uppercase tracking-wider mb-3 px-4">Album</h3><div class="flex gap-3 overflow-x-auto hide-scrollbar pb-2 px-4">';
+                    html+='<div class="mb-6"><h3 class="font-bold text-sm text-[#B3B3B3] uppercase tracking-wider mb-3 px-4">Album</h3><div class="flex gap-3 overflow-x-auto hide-scrollbar pb-2 px-4">';
                     a.topAlbums.forEach(function(al){
                         var im=FI;
                         if(al.thumbnails && al.thumbnails.length > 0) {
@@ -146,8 +146,8 @@ var Artist={
                             <div class="w-36 h-36 rounded-xl overflow-hidden  mb-2">
                                 <img src="${im}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" onerror="this.src='${FI}'" />
                             </div>
-                            <p class="font-medium text-sm truncate group-hover:text-black transition-colors">${es(al.name)}</p>
-                            <p class="text-black/70 text-xs">Album • ${es(al.artist||a.name)}</p>
+                            <p class="font-medium text-sm truncate group-hover:text-white transition-colors">${es(al.name)}</p>
+                            <p class="text-white/70 text-xs">Album • ${es(al.artist||a.name)}</p>
                         </div>`;
                     });
                     html+='</div></div>';
@@ -155,7 +155,7 @@ var Artist={
                 
                 // TOP SINGLES
                 if(a.topSingles&&a.topSingles.length>0){
-                    html+='<div class="mb-6"><h3 class="font-bold text-sm text-[#6B6558] uppercase tracking-wider mb-3 px-4">Singles & EP</h3><div class="flex gap-3 overflow-x-auto hide-scrollbar pb-2 px-4">';
+                    html+='<div class="mb-6"><h3 class="font-bold text-sm text-[#B3B3B3] uppercase tracking-wider mb-3 px-4">Singles & EP</h3><div class="flex gap-3 overflow-x-auto hide-scrollbar pb-2 px-4">';
                     a.topSingles.forEach(function(sg){
                         var im=FI;
                         if(sg.thumbnails && sg.thumbnails.length > 0) {
@@ -167,8 +167,8 @@ var Artist={
                             <div class="w-36 h-36 rounded-xl overflow-hidden  mb-2">
                                 <img src="${im}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" onerror="this.src='${FI}'" />
                             </div>
-                            <p class="font-medium text-sm truncate group-hover:text-black transition-colors">${es(sg.name)}</p>
-                            <p class="text-black/70 text-xs">Single</p>
+                            <p class="font-medium text-sm truncate group-hover:text-white transition-colors">${es(sg.name)}</p>
+                            <p class="text-white/70 text-xs">Single</p>
                         </div>`;
                     });
                     html+='</div></div>';
@@ -176,7 +176,7 @@ var Artist={
                 
                 // TOP VIDEOS
                 if(a.topVideos&&a.topVideos.length>0){
-                    html+='<div class="mb-6"><h3 class="font-bold text-sm text-[#6B6558] uppercase tracking-wider mb-3 px-4">Video</h3><div class="flex gap-3 overflow-x-auto hide-scrollbar pb-2 px-4">';
+                    html+='<div class="mb-6"><h3 class="font-bold text-sm text-[#B3B3B3] uppercase tracking-wider mb-3 px-4">Video</h3><div class="flex gap-3 overflow-x-auto hide-scrollbar pb-2 px-4">';
                     a.topVideos.forEach(function(vd){
                         var im=FI;
                         if(vd.thumbnails && vd.thumbnails.length > 0) {
@@ -189,8 +189,8 @@ var Artist={
                                 <img src="${im}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" onerror="this.src='${FI}'" />
                                 <div class="absolute bottom-2 right-2 bg-black/70 rounded-full p-1.5"><i data-lucide="play" class="w-4 h-4 fill-current text-white"></i></div>
                             </div>
-                            <p class="font-medium text-sm truncate group-hover:text-black transition-colors">${es(vd.name)}</p>
-                            <p class="text-black/70 text-xs">${es(vd.artist||a.name)}</p>
+                            <p class="font-medium text-sm truncate group-hover:text-white transition-colors">${es(vd.name)}</p>
+                            <p class="text-white/70 text-xs">${es(vd.artist||a.name)}</p>
                         </div>`;
                     });
                     html+='</div></div>';
@@ -198,7 +198,7 @@ var Artist={
                 
                 // PLAYLISTS
                 if(a.playlists&&a.playlists.length>0){
-                    html+='<div class="mb-6"><h3 class="font-bold text-sm text-[#6B6558] uppercase tracking-wider mb-3 px-4">Playlist</h3><div class="flex gap-3 overflow-x-auto hide-scrollbar pb-2 px-4">';
+                    html+='<div class="mb-6"><h3 class="font-bold text-sm text-[#B3B3B3] uppercase tracking-wider mb-3 px-4">Playlist</h3><div class="flex gap-3 overflow-x-auto hide-scrollbar pb-2 px-4">';
                     a.playlists.forEach(function(pl){
                         var im=FI;
                         if(pl.thumbnails && pl.thumbnails.length > 0) {
@@ -210,7 +210,7 @@ var Artist={
                             <div class="w-36 h-36 rounded-xl overflow-hidden  mb-2">
                                 <img src="${im}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" onerror="this.src='${FI}'" />
                             </div>
-                            <p class="font-medium text-sm truncate group-hover:text-black">${es(pl.name)}</p>
+                            <p class="font-medium text-sm truncate group-hover:text-white">${es(pl.name)}</p>
                         </div>`;
                     });
                     html+='</div></div>';
@@ -218,7 +218,7 @@ var Artist={
                 
                 // FEATURED ON
                 if(a.featuredOn&&a.featuredOn.length>0){
-                    html+='<div class="mb-6"><h3 class="font-bold text-sm text-[#6B6558] uppercase tracking-wider mb-3 px-4">Tampil Di</h3><div class="flex gap-3 overflow-x-auto hide-scrollbar pb-2 px-4">';
+                    html+='<div class="mb-6"><h3 class="font-bold text-sm text-[#B3B3B3] uppercase tracking-wider mb-3 px-4">Tampil Di</h3><div class="flex gap-3 overflow-x-auto hide-scrollbar pb-2 px-4">';
                     a.featuredOn.forEach(function(fo){
                         var im=FI;
                         if(fo.thumbnails && fo.thumbnails.length > 0) {
@@ -231,7 +231,7 @@ var Artist={
                                 <img src="${im}" class="w-full h-full object-cover" onerror="this.src='${FI}'" />
                             </div>
                             <p class="font-medium text-sm truncate">${es(fo.name)}</p>
-                            <p class="text-black/70 text-xs">${es(fo.artist||'')}</p>
+                            <p class="text-white/70 text-xs">${es(fo.artist||'')}</p>
                         </div>`;
                     });
                     html+='</div></div>';
@@ -239,7 +239,7 @@ var Artist={
                 
                 // SIMILAR ARTISTS
                 if(a.similarArtists&&a.similarArtists.length>0){
-                    html+='<div class="mb-6"><h3 class="font-bold text-sm text-[#6B6558] uppercase tracking-wider mb-3 px-4">Artis Serupa</h3><div class="flex gap-4 overflow-x-auto hide-scrollbar pb-2 px-4">';
+                    html+='<div class="mb-6"><h3 class="font-bold text-sm text-[#B3B3B3] uppercase tracking-wider mb-3 px-4">Artis Serupa</h3><div class="flex gap-4 overflow-x-auto hide-scrollbar pb-2 px-4">';
                     a.similarArtists.forEach(function(s){
                         var im=FI;
                         if(s.thumbnails && s.thumbnails.length > 0) {
@@ -251,7 +251,7 @@ var Artist={
                             <div class="w-24 h-24 rounded-full overflow-hidden  ring-2 ring-transparent group-hover:ring-black/20 transition-all">
                                 <img src="${im}" class="w-full h-full object-cover" onerror="this.src='${FI}'" />
                             </div>
-                            <p class="text-xs mt-2 truncate w-24 group-hover:text-black transition-colors">${es(s.name)}</p>
+                            <p class="text-xs mt-2 truncate w-24 group-hover:text-white transition-colors">${es(s.name)}</p>
                         </div>`;
                     });
                     html+='</div></div>';
@@ -288,17 +288,17 @@ var Artist={
             var numHtml = '';
             var btnIcon = '';
             if (isLoad) {
-                numHtml = '<div class="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin mx-auto"></div>';
-                btnIcon = '<div class="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin"></div>';
+                numHtml = '<div class="w-4 h-4 border-2 border-white/20 border-t-transparent rounded-full animate-spin mx-auto"></div>';
+                btnIcon = '<div class="w-4 h-4 border-2 border-white/20 border-t-transparent rounded-full animate-spin"></div>';
             } else if (isPlay) {
                 numHtml = '<div class="flex items-end justify-center gap-[2px] w-4 h-4 pb-0.5 mx-auto"><span class="w-[2px] bg-white rounded-full animate-eq-1"></span><span class="w-[2px] bg-white rounded-full animate-eq-2"></span><span class="w-[2px] bg-white rounded-full animate-eq-3"></span></div>';
                 btnIcon = '<div class="flex items-end justify-center gap-[2px] w-4 h-4 pb-0.5"><span class="w-[2px] bg-white rounded-full animate-eq-1"></span><span class="w-[2px] bg-white rounded-full animate-eq-2"></span><span class="w-[2px] bg-white rounded-full animate-eq-3"></span></div>';
             } else if (isCur) {
-                numHtml = '<i data-lucide="pause" class="w-4 h-4 text-black fill-current mx-auto"></i>';
-                btnIcon = '<i data-lucide="pause" class="w-5 h-5 text-black fill-current"></i>';
+                numHtml = '<i data-lucide="pause" class="w-4 h-4 text-white fill-current mx-auto"></i>';
+                btnIcon = '<i data-lucide="pause" class="w-5 h-5 text-white fill-current"></i>';
             } else {
                 numHtml = (i + 1);
-                btnIcon = '<i data-lucide="play" class="w-5 h-5 text-black/70 group-hover:text-black fill-current"></i>';
+                btnIcon = '<i data-lucide="play" class="w-5 h-5 text-white/70 group-hover:text-white fill-current"></i>';
             }
 
             var numSpan = el.children[0];
@@ -307,12 +307,12 @@ var Artist={
             var btnDiv = el.children[3];
             if (btnDiv) btnDiv.innerHTML = btnIcon;
 
-            var rowBg = isPlay ? 'bg-black/8 border border-black/30 shadow-md' : (isCur ? 'bg-black/5 border border-black/25' : 'hover:bg-black/5 border border-transparent');
+            var rowBg = isPlay ? 'bg-white/10 border border-white/20 shadow-md' : (isCur ? 'bg-white/10 border border-white/15' : 'hover:bg-white/10 border border-transparent');
             el.className = 'flex items-center gap-3 p-3 rounded-xl cursor-pointer active:scale-[0.98] transition-all group ' + rowBg;
 
             var titleEl = el.querySelector('p');
             if (titleEl) {
-                titleEl.className = 'text-sm truncate transition-colors ' + (isCur ? 'text-black font-bold' : 'text-black/90 font-medium');
+                titleEl.className = 'text-sm truncate transition-colors ' + (isCur ? 'text-white font-bold' : 'text-white/90 font-medium');
             }
         }
         lucide.createIcons();
@@ -329,10 +329,10 @@ var Artist={
         var isLiked = typeof isArtistLiked === 'function' ? isArtistLiked(Artist.currentArtistId) : false;
         
         if (isLiked) {
-            btn.className = 'mt-3 px-6 py-2 rounded-full border text-xs font-bold flex items-center justify-center gap-2 transition-all active:scale-95 text-black border-white/60 bg-black/10';
+            btn.className = 'mt-3 px-6 py-2 rounded-full border text-xs font-bold flex items-center justify-center gap-2 transition-all active:scale-95 text-white border-white/60 bg-white/10';
             btn.innerHTML = '<i data-lucide="user-check" class="w-4 h-4 fill-current"></i> <span id="artist-like-text">Disukai</span>';
         } else {
-            btn.className = 'mt-3 px-6 py-2 rounded-full border text-xs font-bold flex items-center justify-center gap-2 transition-all active:scale-95 text-black border-black/25 hover:bg-black/5';
+            btn.className = 'mt-3 px-6 py-2 rounded-full border text-xs font-bold flex items-center justify-center gap-2 transition-all active:scale-95 text-white border-white/15 hover:bg-white/10';
             btn.innerHTML = '<i data-lucide="user-check" class="w-4 h-4"></i> <span id="artist-like-text">Sukai</span>';
         }
         if(typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();

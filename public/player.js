@@ -1,5 +1,5 @@
 // ============================================================
-// SENXYZ MUSIC - CORE PLAYER (FULL FIX)
+// SENXYZMUSIC - CORE PLAYER (FULL FIX)
 // ============================================================
 const API={search:'/api/search',artist:'/api/artist',suggest:'/api/suggest',lyrics:'/api/lyrics',ytplay:'/api/ytplay'};
 const FI='data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2523374151%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%22100%2525%22%20height%3D%22100%2525%22%20fill%3D%22%252318181b%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%20fill%3D%22%252327272a%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M9%2017V5l10-2v12%22%20stroke%3D%22%252352525b%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2217%22%20r%3D%223%22%20fill%3D%22%252352525b%22%20stroke%3D%22none%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2215%22%20r%3D%223%22%20fill%3D%22%252352525b%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E';
@@ -41,9 +41,9 @@ function cn(t){if(!t)return'Unknown';return t.replace(/[^\x20-\x7E\xA0-\xFF\u010
 function gid(id){return document.getElementById(id);}
 
 function updateOG(title,image){
-    var t=document.querySelector('meta[property="og:title"]');if(!t){t=document.createElement('meta');t.setAttribute('property','og:title');document.head.appendChild(t);}t.setAttribute('content',title+' | SenXYZ Music');
+    var t=document.querySelector('meta[property="og:title"]');if(!t){t=document.createElement('meta');t.setAttribute('property','og:title');document.head.appendChild(t);}t.setAttribute('content',title+' | SenxyzMusic');
     var i=document.querySelector('meta[property="og:image"]');if(!i){i=document.createElement('meta');i.setAttribute('property','og:image');document.head.appendChild(i);}i.setAttribute('content',image||FI);
-    document.title=title+' - SenXYZ Music';
+    document.title=title+' - SenxyzMusic';
 }
 
 // ---- AUDIO ENGINE (elemen <audio> native, sumber stream dari /api/ytplay) ----
@@ -94,13 +94,13 @@ function UB(){
     var accent = S.currentAccentColor || '#f43f5e';
 
     if(S.il){
-        mi.innerHTML='<div class="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin"></div>';
-        fu.innerHTML='<div class="w-6 h-6 border-3 border-black border-t-transparent rounded-full animate-spin"></div>';
+        mi.innerHTML='<div class="w-4 h-4 border-2 border-white/20 border-t-transparent rounded-full animate-spin"></div>';
+        fu.innerHTML='<div class="w-6 h-6 border-3 border-white/20 border-t-transparent rounded-full animate-spin"></div>';
 
         if(coverOverlay){
             coverOverlay.classList.remove('opacity-0', 'pointer-events-none');
             coverOverlay.classList.add('opacity-100');
-            if(coverIcon) coverIcon.innerHTML='<div class="w-12 h-12 border-4 border-black/30 border-t-white rounded-full animate-spin"></div>';
+            if(coverIcon) coverIcon.innerHTML='<div class="w-12 h-12 border-4 border-white/20 border-t-white rounded-full animate-spin"></div>';
             if(coverText) coverText.innerText='MEMUAT AUDIO...';
         }
         if(fullCover){
@@ -108,8 +108,8 @@ function UB(){
             fullCover.style.filter='brightness(0.75)';
         }
         if(statusTag){
-            statusTag.classList.remove('hidden', 'bg-black/5', 'text-black/80', 'border-black/25');
-            statusTag.classList.add('inline-block', 'bg-black/10', 'text-black', 'border-black/30', 'animate-pulse');
+            statusTag.classList.remove('hidden', 'bg-white/10', 'text-white/80', 'border-white/15');
+            statusTag.classList.add('inline-block', 'bg-white/10', 'text-white', 'border-white/20', 'animate-pulse');
             statusTag.innerText='MEMUAT';
         }
     }
@@ -138,7 +138,7 @@ function UB(){
             if(S.ct){
                 coverOverlay.classList.remove('opacity-0', 'pointer-events-none');
                 coverOverlay.classList.add('opacity-100');
-                if(coverIcon) coverIcon.innerHTML='<i data-lucide="pause-circle" class="w-12 h-12 text-black/90"></i>';
+                if(coverIcon) coverIcon.innerHTML='<i data-lucide="pause-circle" class="w-12 h-12 text-white/90"></i>';
                 if(coverText) coverText.innerText='DIPAUSE';
             }else{
                 coverOverlay.classList.remove('opacity-100');
@@ -156,8 +156,8 @@ function UB(){
         }
         if(statusTag){
             if(S.ct){
-                statusTag.classList.remove('hidden', 'bg-black/10', 'animate-pulse');
-                statusTag.classList.add('inline-block', 'bg-black/5', 'text-black/80', 'border-black/25');
+                statusTag.classList.remove('hidden', 'bg-white/10', 'animate-pulse');
+                statusTag.classList.add('inline-block', 'bg-white/10', 'text-white/80', 'border-white/15');
                 statusTag.innerText='PAUSED';
             }else{
                 statusTag.classList.add('hidden');
@@ -229,8 +229,8 @@ function setFavicon(url) {
 function updateOG(title, cover, artist) {
     if (title && cover) {
         var fullTitle = artist ? (title + ' - ' + artist) : title;
-        var docTitle = fullTitle + ' | SenXYZ Music';
-        var description = 'Dengarkan ' + fullTitle + ' di SenXYZ Music';
+        var docTitle = fullTitle + ' | SenxyzMusic';
+        var description = 'Dengarkan ' + fullTitle + ' di SenxyzMusic';
 
         document.title = docTitle;
 
@@ -243,13 +243,13 @@ function updateOG(title, cover, artist) {
 
         setFavicon(cover);
     } else {
-        document.title = 'SenXYZ Music';
+        document.title = 'SenxyzMusic';
 
-        setMetaTag('og:title', 'SenXYZ Music', true);
-        setMetaTag('og:description', 'SenXYZ Music - Web Music Player', true);
+        setMetaTag('og:title', 'SenxyzMusic', true);
+        setMetaTag('og:description', 'SenxyzMusic - Web Music Player', true);
         setMetaTag('og:image', 'https://www.gobox.my.id/file/uZKDQkZ3c5VK.png', true);
-        setMetaTag('twitter:title', 'SenXYZ Music', false);
-        setMetaTag('twitter:description', 'SenXYZ Music - Web Music Player', false);
+        setMetaTag('twitter:title', 'SenxyzMusic', false);
+        setMetaTag('twitter:description', 'SenxyzMusic - Web Music Player', false);
         setMetaTag('twitter:image', 'https://www.gobox.my.id/file/uZKDQkZ3c5VK.png', false);
 
         setFavicon(null);
@@ -369,7 +369,7 @@ function SK(v){
         renderProgress();
     }
 }
-function TR(){var b=gid('btn-repeat'),o=gid('repeat-one');if(S.rm==='all'){S.rm='one';if(b)b.classList.add('text-black');if(o)o.classList.remove('hidden');}else{S.rm='all';if(b)b.classList.remove('text-black');if(o)o.classList.add('hidden');}}
+function TR(){var b=gid('btn-repeat'),o=gid('repeat-one');if(S.rm==='all'){S.rm='one';if(b)b.classList.add('text-white');if(o)o.classList.remove('hidden');}else{S.rm='all';if(b)b.classList.remove('text-white');if(o)o.classList.add('hidden');}}
 function updateShuffleUI(){
     var btn = gid('full-shuffle-btn');
     var dot = gid('full-shuffle-dot');
@@ -383,7 +383,7 @@ function updateShuffleUI(){
                 dot.style.backgroundColor = accent;
             }
         }else{
-            btn.style.color = '#6B6558';
+            btn.style.color = '#B3B3B3';
             btn.classList.remove('scale-110');
             if(dot) dot.classList.add('hidden');
         }
@@ -478,7 +478,7 @@ async function FL(vid){
             var isPlain = S.ld.type === 'plain';
             S.ld.lines.forEach(function(li,i){
                 if (isPlain) {
-                    html+='<p class="lyric-line text-left py-2.5 text-black/80 font-bold">'+es(li.text)+'</p>';
+                    html+='<p class="lyric-line text-left py-2.5 text-white/80 font-bold">'+es(li.text)+'</p>';
                 } else {
                     html+='<p class="lyric-line text-left py-2.5 cursor-pointer font-bold" data-time="'+li.time+'" onclick="SLT('+li.time+')">'+es(li.text)+'</p>';
                 }
@@ -742,11 +742,11 @@ function updateLikeButtons(){
         if(isLiked){
             fullBtn.innerHTML = '<i data-lucide="heart" class="w-5 h-5 text-rose-500 fill-rose-500"></i>';
             fullBtn.classList.add('bg-rose-500/20', 'border-rose-500/40');
-            fullBtn.classList.remove('bg-black/50', 'border-black/25');
+            fullBtn.classList.remove('bg-black/50', 'border-white/15');
         } else {
-            fullBtn.innerHTML = '<i data-lucide="heart" class="w-5 h-5 text-black"></i>';
+            fullBtn.innerHTML = '<i data-lucide="heart" class="w-5 h-5 text-white"></i>';
             fullBtn.classList.remove('bg-rose-500/20', 'border-rose-500/40');
-            fullBtn.classList.add('bg-black/50', 'border-black/25');
+            fullBtn.classList.add('bg-black/50', 'border-white/15');
         }
     }
     if(typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
@@ -788,7 +788,7 @@ function deleteUserPlaylist(id){var pls=getUserPlaylists().filter(function(p){re
 function addToPlaylistById(playlistId,track){var pls=getUserPlaylists();var pl=pls.find(function(p){return p.id===playlistId;});if(!pl)return;if(pl.songs.length>=15){showToast('⚠️ Playlist penuh (Max 15)');return;}var exists=pl.songs.find(function(s){return s.videoId===track.videoId;});if(!exists){pl.songs.push({id:track.id,videoId:track.videoId,title:track.title,artist:track.artist,cover:track.cover,artistId:track.artistId||'',ytUrl:track.ytUrl});if(!pl.image&&pl.songs.length===1){pl.image=track.cover;}saveUserPlaylists(pls);showToast('✅ Ditambahkan ke '+pl.name);}else{showToast('⚠️ Sudah ada di playlist');}}
 function showToast(msg){var toast=document.createElement('div');toast.className='fixed bottom-24 left-1/2 -translate-x-1/2 bg-black text-white font-bold px-5 py-2.5 rounded-full  z-[999]';toast.style.animation='slideUp 0.3s ease-out forwards';toast.innerText=msg;document.body.appendChild(toast);setTimeout(function(){toast.remove();},2000);}
 function addCurrentToPlaylist(){if(!S.ct)return;var pls=getUserPlaylists();if(pls.length===0){showToast('⚠️ Belum ada playlist! Buat di Library dulu');return;}showPlaylistPicker(S.ct);}
-function showPlaylistPicker(track){var pls=getUserPlaylists();var popup=document.createElement('div');popup.className='fixed inset-0 z-[300] flex items-end justify-center bg-black/60';popup.onclick=function(e){if(e.target===popup)popup.remove();};var listHtml=pls.map(function(p){return'<button onclick="addToPlaylistById(\''+p.id+'\',S.ct);this.parentElement.parentElement.remove();" class="w-full text-left p-4 hover:bg-black/5 flex items-center gap-3 border-b border-black/10"><img src="'+(p.image||(p.songs.length>0?p.songs[0].cover:FI))+'" class="w-10 h-10 rounded object-cover" /><div><p class="font-medium text-black">'+p.name+'</p><p class="text-[#6B6558] text-xs">'+p.songs.length+' lagu</p></div></button>';}).join('');popup.innerHTML='<div class="bg-[#FFFFFF] w-full max-w-md rounded-t-3xl p-6 border-t-2 border-x-2 border-black" style="animation:slideUp 0.3s ease-out forwards;"><div class="w-10 h-1 bg-black/15 rounded-full mx-auto mb-4"></div><h3 class="font-bold text-black mb-3">Tambah ke Playlist</h3><div class="max-h-72 overflow-y-auto hide-scrollbar">'+listHtml+'</div><button onclick="this.parentElement.parentElement.remove()" class="w-full mt-3 py-3 border border-black/25 text-black rounded-full">Batal</button></div>';document.body.appendChild(popup);}
+function showPlaylistPicker(track){var pls=getUserPlaylists();var popup=document.createElement('div');popup.className='fixed inset-0 z-[300] flex items-end justify-center bg-black/60';popup.onclick=function(e){if(e.target===popup)popup.remove();};var listHtml=pls.map(function(p){return'<button onclick="addToPlaylistById(\''+p.id+'\',S.ct);this.parentElement.parentElement.remove();" class="w-full text-left p-4 hover:bg-white/10 flex items-center gap-3 border-b border-white/10"><img src="'+(p.image||(p.songs.length>0?p.songs[0].cover:FI))+'" class="w-10 h-10 rounded object-cover" /><div><p class="font-medium text-white">'+p.name+'</p><p class="text-[#B3B3B3] text-xs">'+p.songs.length+' lagu</p></div></button>';}).join('');popup.innerHTML='<div class="bg-[#121212] w-full max-w-md rounded-t-3xl p-6 border-t-2 border-x-2 border-white/20" style="animation:slideUp 0.3s ease-out forwards;"><div class="w-10 h-1 bg-white/15 rounded-full mx-auto mb-4"></div><h3 class="font-bold text-white mb-3">Tambah ke Playlist</h3><div class="max-h-72 overflow-y-auto hide-scrollbar">'+listHtml+'</div><button onclick="this.parentElement.parentElement.remove()" class="w-full mt-3 py-3 border border-white/15 text-white rounded-full">Batal</button></div>';document.body.appendChild(popup);}
 
 // ============================================================
 // EQUALIZER & SHARE CARD FEATURES
@@ -947,36 +947,36 @@ function openSleepTimer() {
     
     if (S.sleepSecondsLeft > 0) {
         contentHtml = '<div class="text-center mb-6">' +
-            '<p class="text-xs text-[#6B6558] uppercase tracking-wider mb-1">Timer Sedang Berjalan</p>' +
-            '<h4 id="sleep-countdown-display" class="text-3xl font-black font-mono text-black">' + fm(S.sleepSecondsLeft) + '</h4>' +
+            '<p class="text-xs text-[#B3B3B3] uppercase tracking-wider mb-1">Timer Sedang Berjalan</p>' +
+            '<h4 id="sleep-countdown-display" class="text-3xl font-black font-mono text-white">' + fm(S.sleepSecondsLeft) + '</h4>' +
             '<button onclick="clearSleepTimer()" class="mt-4 px-6 py-2.5 rounded-full text-xs font-bold bg-red-500/10 text-red-400 hover:bg-red-500/20 active:scale-95 transition-all">Batalkan Timer</button>' +
         '</div>';
     } else if (S.sleepEndWithTrack) {
         contentHtml = '<div class="text-center mb-6">' +
-            '<p class="text-sm text-[#6B6558] font-bold mb-1">Berhenti di akhir lagu aktif</p>' +
-            '<p class="text-[11px] text-[#6B6558] mb-4">Lagu akan berhenti setelah lagu ini selesai diputar.</p>' +
+            '<p class="text-sm text-[#B3B3B3] font-bold mb-1">Berhenti di akhir lagu aktif</p>' +
+            '<p class="text-[11px] text-[#B3B3B3] mb-4">Lagu akan berhenti setelah lagu ini selesai diputar.</p>' +
             '<button onclick="clearSleepTimer()" class="px-6 py-2.5 rounded-full text-xs font-bold bg-red-500/10 text-red-400 hover:bg-red-500/20 active:scale-95 transition-all">Batalkan Timer</button>' +
         '</div>';
     } else {
         var options = [5, 10, 15, 30, 45, 60];
         var gridHtml = options.map(function(m) {
-            return '<button onclick="startSleepTimer(' + m + ')" class="py-3 px-4 rounded-2xl bg-black/5 border border-black/10 text-sm text-black font-medium hover:bg-black/5 active:scale-95 transition-all">' + m + ' Menit</button>';
+            return '<button onclick="startSleepTimer(' + m + ')" class="py-3 px-4 rounded-2xl bg-white/10 border border-white/10 text-sm text-white font-medium hover:bg-white/10 active:scale-95 transition-all">' + m + ' Menit</button>';
         }).join('');
         
         contentHtml = '<div class="grid grid-cols-3 gap-3 mb-4">' + gridHtml + '</div>' +
-            '<button onclick="startSleepAtTrackEnd()" class="w-full py-3.5 px-4 rounded-2xl bg-[#6B6558]/10 hover:bg-[#6B6558]/20 border border-black/20 text-xs text-black font-bold active:scale-95 transition-all flex items-center justify-center gap-2">' +
+            '<button onclick="startSleepAtTrackEnd()" class="w-full py-3.5 px-4 rounded-2xl bg-[#B3B3B3]/10 hover:bg-[#B3B3B3]/20 border border-white/15 text-xs text-white font-bold active:scale-95 transition-all flex items-center justify-center gap-2">' +
                 '<i data-lucide="music-4" class="w-4 h-4"></i> Hentikan di Akhir Lagu' +
             '</button>';
     }
     
-    popup.innerHTML = '<div class="w-full max-w-md rounded-t-3xl p-6 border-t border-black/20 glass-strong" style="animation:slideUp 0.3s ease-out forwards; background: var(--bg-color);">' +
-        '<div class="w-10 h-1 bg-black/10 rounded-full mx-auto mb-4"></div>' +
+    popup.innerHTML = '<div class="w-full max-w-md rounded-t-3xl p-6 border-t border-white/15 glass-strong" style="animation:slideUp 0.3s ease-out forwards; background: var(--bg-color);">' +
+        '<div class="w-10 h-1 bg-white/10 rounded-full mx-auto mb-4"></div>' +
         '<div class="flex justify-between items-center mb-5">' +
             '<div>' +
-                '<h3 class="font-black text-black text-lg">Timer Tidur</h3>' +
-                '<p class="text-[#6B6558] text-xs">Hentikan musik secara otomatis saat tidur</p>' +
+                '<h3 class="font-black text-white text-lg">Timer Tidur</h3>' +
+                '<p class="text-[#B3B3B3] text-xs">Hentikan musik secara otomatis saat tidur</p>' +
             '</div>' +
-            '<button onclick="closeSleepTimer()" class="text-[#6B6558] hover:text-black p-1"><i data-lucide="x" class="w-5 h-5"></i></button>' +
+            '<button onclick="closeSleepTimer()" class="text-[#B3B3B3] hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>' +
         '</div>' +
         contentHtml +
     '</div>';
@@ -1004,23 +1004,23 @@ function openPlaybackSpeed() {
     var optionsHtml = speeds.map(function(sp) {
         var isSelected = currentSpeed === sp;
         var btnStyle = isSelected 
-            ? 'bg-[#FF5714] text-black font-bold border-black' 
-            : 'bg-black/5 hover:bg-black/5 text-black border-black/10';
+            ? 'bg-[#1ED760] text-white font-bold border-transparent' 
+            : 'bg-white/10 hover:bg-white/10 text-white border-white/10';
         var label = sp === 1.0 ? '1.0x (Normal)' : sp + 'x';
         return '<button onclick="setPlaybackSpeed(' + sp + ')" class="w-full py-3.5 px-4 rounded-2xl border text-sm font-medium active:scale-98 transition-all flex items-center justify-between ' + btnStyle + '">' +
             '<span>' + label + '</span>' +
-            (isSelected ? '<i data-lucide="check" class="w-4 h-4 text-black"></i>' : '') +
+            (isSelected ? '<i data-lucide="check" class="w-4 h-4 text-white"></i>' : '') +
         '</button>';
     }).join('');
     
-    popup.innerHTML = '<div class="w-full max-w-md rounded-t-3xl p-6 border-t border-black/20 glass-strong" style="animation:slideUp 0.3s ease-out forwards; background: var(--bg-color); max-height: 80vh; overflow-y: auto;">' +
-        '<div class="w-10 h-1 bg-black/10 rounded-full mx-auto mb-4"></div>' +
+    popup.innerHTML = '<div class="w-full max-w-md rounded-t-3xl p-6 border-t border-white/15 glass-strong" style="animation:slideUp 0.3s ease-out forwards; background: var(--bg-color); max-height: 80vh; overflow-y: auto;">' +
+        '<div class="w-10 h-1 bg-white/10 rounded-full mx-auto mb-4"></div>' +
         '<div class="flex justify-between items-center mb-5">' +
             '<div>' +
-                '<h3 class="font-black text-black text-lg">Kecepatan Putar</h3>' +
-                '<p class="text-[#6B6558] text-xs">Atur kecepatan putar lagu sesuai seleramu</p>' +
+                '<h3 class="font-black text-white text-lg">Kecepatan Putar</h3>' +
+                '<p class="text-[#B3B3B3] text-xs">Atur kecepatan putar lagu sesuai seleramu</p>' +
             '</div>' +
-            '<button onclick="closePlaybackSpeed()" class="text-[#6B6558] hover:text-black p-1"><i data-lucide="x" class="w-5 h-5"></i></button>' +
+            '<button onclick="closePlaybackSpeed()" class="text-[#B3B3B3] hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>' +
         '</div>' +
         '<div class="flex flex-col gap-2 mb-4">' +
             optionsHtml +
@@ -1085,29 +1085,29 @@ function openEqualizer() {
     var slidersHtml = bandsList.map(function(b, idx) {
         var val = S.eqBands[idx];
         return '<div class="flex flex-col items-center flex-1 gap-2">' +
-            '<span id="eq-val-label-' + idx + '" class="text-[10px] text-[#6B6558] font-mono">' + (val > 0 ? '+' : '') + Math.round(val) + 'dB</span>' +
+            '<span id="eq-val-label-' + idx + '" class="text-[10px] text-[#B3B3B3] font-mono">' + (val > 0 ? '+' : '') + Math.round(val) + 'dB</span>' +
             '<input type="range" min="-12" max="12" step="0.5" value="' + val + '" ' +
                 'class="eq-slider h-32" style="writing-mode: vertical-lr; direction: rtl; -webkit-appearance: slider-vertical; width: 12px;" ' +
                 'oninput="changeSlider(' + idx + ', this.value)" />' +
-            '<span class="text-xs text-[#6B6558] font-medium">' + b + '</span>' +
+            '<span class="text-xs text-[#B3B3B3] font-medium">' + b + '</span>' +
         '</div>';
     }).join('');
     
     var presets = ['Normal', 'Bass Booster', 'Vocal Booster', 'Electronic', 'Acoustic'];
     var presetsHtml = presets.map(function(p) {
         var act = S.activePreset === p;
-        var btnStyle = act ? 'bg-[#6B6558]/20 text-black font-bold' : 'hover:bg-black/5 text-[#6B6558]';
+        var btnStyle = act ? 'bg-[#B3B3B3]/20 text-white font-bold' : 'hover:bg-white/10 text-[#B3B3B3]';
         return '<button onclick="applyPreset(\'' + p + '\')" class="px-3.5 py-1.5 rounded-full text-xs transition-all ' + btnStyle + '">' + p + '</button>';
     }).join('');
     
-    popup.innerHTML = '<div class="w-full max-w-md rounded-t-3xl p-6 border-t border-black/20 glass-strong" style="animation:slideUp 0.3s ease-out forwards; background: var(--bg-color);">' +
-        '<div class="w-10 h-1 bg-black/10 rounded-full mx-auto mb-4"></div>' +
+    popup.innerHTML = '<div class="w-full max-w-md rounded-t-3xl p-6 border-t border-white/15 glass-strong" style="animation:slideUp 0.3s ease-out forwards; background: var(--bg-color);">' +
+        '<div class="w-10 h-1 bg-white/10 rounded-full mx-auto mb-4"></div>' +
         '<div class="flex justify-between items-center mb-4">' +
             '<div>' +
-                '<h3 class="font-black text-black text-lg">Equalizer</h3>' +
-                '<p class="text-[#6B6558] text-xs">Atur frekuensi suara sesuai selera</p>' +
+                '<h3 class="font-black text-white text-lg">Equalizer</h3>' +
+                '<p class="text-[#B3B3B3] text-xs">Atur frekuensi suara sesuai selera</p>' +
             '</div>' +
-            '<div id="visualizer-container" class="flex items-end gap-1 h-8 px-3 py-1 rounded-xl bg-black/5 shadow-inner" style="box-shadow: var(--nm-shadow-inset-sm);">' +
+            '<div id="visualizer-container" class="flex items-end gap-1 h-8 px-3 py-1 rounded-xl bg-white/15" style="">' +
                 '<div class="eq-bar"></div>' +
                 '<div class="eq-bar"></div>' +
                 '<div class="eq-bar"></div>' +
@@ -1161,7 +1161,7 @@ function changeSlider(bandIdx, val) {
     if (pc) {
         var buttons = pc.querySelectorAll('button');
         buttons.forEach(function(btn) {
-            btn.className = 'px-3.5 py-1.5 rounded-full text-xs transition-all hover:bg-black/5 text-[#6B6558]';
+            btn.className = 'px-3.5 py-1.5 rounded-full text-xs transition-all hover:bg-white/10 text-[#B3B3B3]';
         });
     }
     
@@ -1205,24 +1205,24 @@ function openShareCard() {
     popup.className = 'fixed inset-0 z-[300] flex items-center justify-center bg-black/75 px-4';
     popup.onclick = function(e) { if(e.target === popup) popup.remove(); };
     
-    popup.innerHTML = '<div class="w-full max-w-sm rounded-3xl p-6 border border-black/20 glass-strong text-center" style="animation:slideUp 0.3s ease-out forwards; background: var(--bg-color);">' +
+    popup.innerHTML = '<div class="w-full max-w-sm rounded-3xl p-6 border border-white/15 glass-strong text-center" style="animation:slideUp 0.3s ease-out forwards; background: var(--bg-color);">' +
         '<div class="flex justify-between items-center mb-4">' +
-            '<h3 class="font-bold text-lg text-black">Bagikan Lagu</h3>' +
-            '<button onclick="document.getElementById(\'share-card-popup\').remove()" class="text-[#6B6558] hover:text-black p-1"><i data-lucide="x" class="w-5 h-5"></i></button>' +
+            '<h3 class="font-bold text-lg text-white">Bagikan Lagu</h3>' +
+            '<button onclick="document.getElementById(\'share-card-popup\').remove()" class="text-[#B3B3B3] hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>' +
         '</div>' +
         
         '<div id="share-card-preview" class="p-6 rounded-2xl mb-6 flex flex-col items-center gap-4 relative overflow-hidden" ' +
-            'style="box-shadow: var(--nm-shadow-inset); background: var(--bg-color); border: 1px solid var(--border-color);">' +
-            '<img src="' + S.ct.cover + '" class="w-48 h-48 object-cover rounded-2xl  border border-black/10" />' +
+            'style="background: var(--bg-color); border: 1px solid var(--border-color);">' +
+            '<img src="' + S.ct.cover + '" class="w-48 h-48 object-cover rounded-2xl  border border-white/10" />' +
             '<div class="w-full truncate">' +
-                '<p class="text-black font-black text-lg truncate">' + es(S.ct.title) + '</p>' +
-                '<p class="text-[#6B6558] text-xs font-bold mt-1 truncate">' + es(S.ct.artist) + '</p>' +
+                '<p class="text-white font-black text-lg truncate">' + es(S.ct.title) + '</p>' +
+                '<p class="text-[#B3B3B3] text-xs font-bold mt-1 truncate">' + es(S.ct.artist) + '</p>' +
             '</div>' +
-            '<div class="w-full h-1 bg-black/5 rounded-full mt-2 overflow-hidden"><div class="h-full bg-gradient-to-r from-gray-400 to-white w-2/3"></div></div>' +
-            '<div class="flex justify-between w-full text-[9px] text-[#6B6558] font-mono mt-1"><span>1:48</span><span>2:56</span></div>' +
-            '<div class="border-t border-black/10 w-full pt-3 mt-1 flex items-center justify-center gap-1.5">' +
-                '<i data-lucide="music" class="w-3.5 h-3.5 text-[#6B6558]"></i>' +
-                '<span class="text-[10px] text-[#6B6558] tracking-wider font-semibold uppercase">SenXYZ Music Web App</span>' +
+            '<div class="w-full h-1 bg-white/10 rounded-full mt-2 overflow-hidden"><div class="h-full bg-gradient-to-r from-gray-400 to-white w-2/3"></div></div>' +
+            '<div class="flex justify-between w-full text-[9px] text-[#B3B3B3] font-mono mt-1"><span>1:48</span><span>2:56</span></div>' +
+            '<div class="border-t border-white/10 w-full pt-3 mt-1 flex items-center justify-center gap-1.5">' +
+                '<i data-lucide="music" class="w-3.5 h-3.5 text-[#B3B3B3]"></i>' +
+                '<span class="text-[10px] text-[#B3B3B3] tracking-wider font-semibold uppercase">SenxyzMusic Web App</span>' +
             '</div>' +
         '</div>' +
         
@@ -1261,7 +1261,7 @@ function triggerNativeShare() {
     if (navigator.share) {
         navigator.share({
             title: S.ct.title,
-            text: '🎵 Dengarkan ' + S.ct.title + ' - ' + S.ct.artist + ' di SenXYZ Music!',
+            text: '🎵 Dengarkan ' + S.ct.title + ' - ' + S.ct.artist + ' di SenxyzMusic!',
             url: url
         }).catch(function() {});
     } else {
@@ -1278,11 +1278,11 @@ function downloadShareCard() {
     
     var grad = ctx.createLinearGradient(0, 0, 0, 800);
     var isLight = true;
-    grad.addColorStop(0, '#FFFFFF');
-    grad.addColorStop(1, '#F3F3F1');
+    grad.addColorStop(0, '#2a2a2a');
+    grad.addColorStop(1, '#121212');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 600, 800);
-    ctx.strokeStyle = 'rgba(18,16,12,0.15)';
+    ctx.strokeStyle = 'rgba(255,255,255,0.1)';
     ctx.lineWidth = 3;
     ctx.strokeRect(30, 30, 540, 740);
     
@@ -1306,18 +1306,18 @@ function downloadShareCard() {
         ctx.drawImage(img, rx, ry, rw, rh);
         ctx.restore();
         
-        ctx.fillStyle = '#12100C';
+        ctx.fillStyle = '#FFFFFF';
         ctx.font = '900 32px sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText(S.ct.title, 300, 540, 480);
         
-        ctx.fillStyle = '#5B564C';
+        ctx.fillStyle = '#B3B3B3';
         ctx.font = 'bold 24px sans-serif';
         ctx.fillText(S.ct.artist, 300, 585, 480);
         
-        ctx.fillStyle = '#8A8371';
+        ctx.fillStyle = '#1ED760';
         ctx.font = '16px monospace';
-        ctx.fillText('DIDENGARKAN DI SENXYZ MUSIC', 300, 710);
+        ctx.fillText('DIDENGARKAN DI SENXYZMUSIC', 300, 710);
         
         try {
             var dataUrl = canvas.toDataURL('image/png');
@@ -1331,18 +1331,18 @@ function downloadShareCard() {
         }
     };
     img.onerror = function() {
-        ctx.fillStyle = '#12100C';
+        ctx.fillStyle = '#FFFFFF';
         ctx.font = '900 32px sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText(S.ct.title, 300, 300, 480);
         
-        ctx.fillStyle = '#5B564C';
+        ctx.fillStyle = '#B3B3B3';
         ctx.font = 'bold 24px sans-serif';
         ctx.fillText(S.ct.artist, 300, 360, 480);
         
-        ctx.fillStyle = '#8A8371';
+        ctx.fillStyle = '#1ED760';
         ctx.font = '16px monospace';
-        ctx.fillText('DIDENGARKAN DI SENXYZ MUSIC', 300, 710);
+        ctx.fillText('DIDENGARKAN DI SENXYZMUSIC', 300, 710);
         
         try {
             var dataUrl = canvas.toDataURL('image/png');
@@ -1368,23 +1368,23 @@ function openQueue(){
 
     var listHtml='';
     if(!S.pl||S.pl.length===0){
-        listHtml='<div class="text-center text-[#6B6558] py-10"><i data-lucide="list-music" class="w-12 h-12 mx-auto mb-3 opacity-30"></i><p class="text-sm">Antrian kosong</p></div>';
+        listHtml='<div class="text-center text-[#B3B3B3] py-10"><i data-lucide="list-music" class="w-12 h-12 mx-auto mb-3 opacity-30"></i><p class="text-sm">Antrian kosong</p></div>';
     }else{
         listHtml=S.pl.map(function(t,i){
             var active=i===S.pi;
-            return '<div onclick="playQueueIndex('+i+')" class="flex items-center gap-3 p-2.5 rounded-xl cursor-pointer active:scale-[0.98] '+(active?'bg-black/5':'hover:bg-black/5')+'">'+
+            return '<div onclick="playQueueIndex('+i+')" class="flex items-center gap-3 p-2.5 rounded-xl cursor-pointer active:scale-[0.98] '+(active?'bg-white/10':'hover:bg-white/10')+'">'+
                 '<img src="'+t.cover+'" class="w-11 h-11 rounded-lg object-cover flex-shrink-0" onerror="this.src=\''+FI+'\'" />'+
-                '<div class="flex-1 truncate"><p class="text-sm font-medium truncate '+(active?'text-[#6B6558]':'text-black')+'">'+es(t.title)+'</p><p class="text-[#6B6558] text-xs truncate">'+es(t.artist)+'</p></div>'+
-                (active?'<i data-lucide="volume-2" class="w-4 h-4 text-[#6B6558] flex-shrink-0"></i>':'<span class="text-[#6B6558] text-xs flex-shrink-0">'+(i+1)+'</span>')+
+                '<div class="flex-1 truncate"><p class="text-sm font-medium truncate '+(active?'text-[#B3B3B3]':'text-white')+'">'+es(t.title)+'</p><p class="text-[#B3B3B3] text-xs truncate">'+es(t.artist)+'</p></div>'+
+                (active?'<i data-lucide="volume-2" class="w-4 h-4 text-[#B3B3B3] flex-shrink-0"></i>':'<span class="text-[#B3B3B3] text-xs flex-shrink-0">'+(i+1)+'</span>')+
             '</div>';
         }).join('');
     }
 
-    popup.innerHTML='<div class="w-full max-w-md rounded-t-3xl p-6 border-t border-black/20 glass-strong" style="animation:slideUp 0.3s ease-out forwards; background: var(--bg-color); max-height:75vh; display:flex; flex-direction:column;">'+
-        '<div class="w-10 h-1 bg-black/10 rounded-full mx-auto mb-4 flex-shrink-0"></div>'+
+    popup.innerHTML='<div class="w-full max-w-md rounded-t-3xl p-6 border-t border-white/15 glass-strong" style="animation:slideUp 0.3s ease-out forwards; background: var(--bg-color); max-height:75vh; display:flex; flex-direction:column;">'+
+        '<div class="w-10 h-1 bg-white/10 rounded-full mx-auto mb-4 flex-shrink-0"></div>'+
         '<div class="flex justify-between items-center mb-4 flex-shrink-0">'+
-            '<div><h3 class="font-black text-black text-lg">Daftar Antrian</h3><p class="text-[#6B6558] text-xs">'+(S.pl?S.pl.length:0)+' lagu dalam antrian</p></div>'+
-            '<button onclick="closeQueue()" class="text-[#6B6558] hover:text-black p-1"><i data-lucide="x" class="w-5 h-5"></i></button>'+
+            '<div><h3 class="font-black text-white text-lg">Daftar Antrian</h3><p class="text-[#B3B3B3] text-xs">'+(S.pl?S.pl.length:0)+' lagu dalam antrian</p></div>'+
+            '<button onclick="closeQueue()" class="text-[#B3B3B3] hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>'+
         '</div>'+
         '<div class="overflow-y-auto hide-scrollbar space-y-1 flex-1">'+listHtml+'</div>'+
     '</div>';

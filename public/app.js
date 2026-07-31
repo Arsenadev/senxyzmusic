@@ -12,13 +12,13 @@ window.addEventListener('appinstalled',function(){
     deferredInstallPrompt=null;
     var btn=document.getElementById('pwa-install-btn');
     if(btn)btn.classList.add('hidden');
-    if(typeof showToast==='function')showToast('✅ SenXYZ Music berhasil diinstall!');
+    if(typeof showToast==='function')showToast('✅ SenxyzMusic berhasil diinstall!');
 });
 function installPWA(){
     if(deferredInstallPrompt){
         deferredInstallPrompt.prompt();
         deferredInstallPrompt.userChoice.then(function(choice){
-            if(choice.outcome==='accepted'&&typeof showToast==='function')showToast('✅ Menginstall SenXYZ Music...');
+            if(choice.outcome==='accepted'&&typeof showToast==='function')showToast('✅ Menginstall SenxyzMusic...');
             deferredInstallPrompt=null;
             var btn=document.getElementById('pwa-install-btn');
             if(btn)btn.classList.add('hidden');
@@ -66,29 +66,29 @@ var App={
         gid('view-dev').innerHTML=`
         <div class="pt-12 px-4 text-center">
             <div class="relative w-24 h-24 rounded-full mx-auto mb-6 glass-strong shine-sweep flex items-center justify-center overflow-hidden  shadow-black/50">
-                <i data-lucide="music" class="w-12 h-12 text-black/60 absolute"></i>
+                <i data-lucide="music" class="w-12 h-12 text-white/60 absolute"></i>
                 <img src="/logo.png" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'" />
             </div>
-            <h1 class="text-3xl font-black chrome-text mb-1">SenXYZ Music</h1>
-            <p class="text-[#6B6558] text-sm mb-6">Streaming Musik YouTube dengan Lirik</p>
+            <h1 class="text-3xl font-black chrome-text mb-1">SenxyzMusic</h1>
+            <p class="text-[#B3B3B3] text-sm mb-6">Streaming Musik YouTube dengan Lirik</p>
             
             <div class="glass rounded-2xl p-5 max-w-sm mx-auto space-y-3 text-left mb-6">
-                <h3 class="text-black font-bold text-sm uppercase tracking-wider mb-2">📱 Aplikasi</h3>
-                <div class="flex justify-between"><span class="text-black/70 text-sm">Nama</span><span class="text-black font-medium text-sm">SenXYZ Music</span></div>
-                <div class="flex justify-between"><span class="text-black/70 text-sm">Versi</span><span class="text-black font-medium text-sm">v3.0.0</span></div>
-                <div class="flex justify-between"><span class="text-black/70 text-sm">Framework</span><span class="text-black font-medium text-sm">HTML + Tailwind + JS</span></div>
-                <div class="flex justify-between"><span class="text-black/70 text-sm">Hosting</span><span class="text-black font-medium text-sm">Netlify</span></div>
+                <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-2">📱 Aplikasi</h3>
+                <div class="flex justify-between"><span class="text-white/70 text-sm">Nama</span><span class="text-white font-medium text-sm">SenxyzMusic</span></div>
+                <div class="flex justify-between"><span class="text-white/70 text-sm">Versi</span><span class="text-white font-medium text-sm">v3.0.0</span></div>
+                <div class="flex justify-between"><span class="text-white/70 text-sm">Framework</span><span class="text-white font-medium text-sm">HTML + Tailwind + JS</span></div>
+                <div class="flex justify-between"><span class="text-white/70 text-sm">Hosting</span><span class="text-white font-medium text-sm">Netlify</span></div>
             </div>
 
             <div class="glass rounded-2xl p-5 max-w-sm mx-auto space-y-4 text-left mb-6">
-                <h3 class="text-black font-bold text-sm uppercase tracking-wider mb-2 border-b border-black/20 pb-2 flex items-center gap-2">
+                <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-2 border-b border-white/15 pb-2 flex items-center gap-2">
                     💻 Developer Profile
                 </h3>
                 <div class="flex justify-between items-center">
-                    <span class="text-black/70 text-sm font-medium">Developed by</span>
+                    <span class="text-white/70 text-sm font-medium">Developed by</span>
                     <div class="flex items-center gap-2">
-                        <img src="/dev.png" class="w-6 h-6 rounded-full object-cover border border-black/20" referrerPolicy="no-referrer" onerror="this.src='/logo.png'" />
-                        <span class="text-black font-bold text-sm">SenXYZ</span>
+                        <img src="/dev.png" class="w-6 h-6 rounded-full object-cover border border-white/15" referrerPolicy="no-referrer" onerror="this.src='/logo.png'" />
+                        <span class="text-white font-bold text-sm">xsenzy</span>
                     </div>
                 </div>
             </div>
@@ -170,29 +170,29 @@ var App={
     },
     autoPlayTrack(videoId){
         fetch(API.search+'?query=https://youtube.com/watch?v='+videoId).then(function(r){return r.json();}).then(function(d){
-            var title='Lagu',artist='SenXYZ Music',cover=toHDCover('', videoId),artistId='';
+            var title='Lagu',artist='SenxyzMusic',cover=toHDCover('', videoId),artistId='';
             if(d.status&&d.result.songs&&d.result.songs.length>0){var song=d.result.songs[0];title=cn(song.title);artist=cn(song.artist);cover=toHDCover(song.thumbnail, videoId);artistId=song.artistId||'';}
             S.ct={id:videoId,videoId:videoId,title:title,artist:artist,cover:cover,artistId:artistId,ytUrl:'https://youtube.com/watch?v='+videoId};
             S.ps='direct';S.pl=[S.ct];S.pi=0;UU();MP.show();resetLyricsUI(videoId);
             setTimeout(function(){FullPlayer.open();loadTrack(S.ct);},400);
         }).catch(function(){
-            S.ct={id:videoId,videoId:videoId,title:'Lagu',artist:'SenXYZ Music',cover:toHDCover('', videoId),artistId:'',ytUrl:'https://youtube.com/watch?v='+videoId};
+            S.ct={id:videoId,videoId:videoId,title:'Lagu',artist:'SenxyzMusic',cover:toHDCover('', videoId),artistId:'',ytUrl:'https://youtube.com/watch?v='+videoId};
             S.ps='direct';S.pl=[S.ct];S.pi=0;UU();MP.show();resetLyricsUI(videoId);
             setTimeout(function(){FullPlayer.open();loadTrack(S.ct);},400);
         });
     },
     showSharePopup(videoId){
         fetch(API.search+'?query=https://youtube.com/watch?v='+videoId).then(function(r){return r.json();}).then(function(d){
-            var title='Lagu',artist='SenXYZ Music',cover=toHDCover('', videoId);
+            var title='Lagu',artist='SenxyzMusic',cover=toHDCover('', videoId);
             if(d.status&&d.result.songs&&d.result.songs.length>0){var song=d.result.songs[0];title=cn(song.title);artist=cn(song.artist);cover=toHDCover(song.thumbnail, videoId);}
             App.renderPopup(videoId,title,artist,cover);
-        }).catch(function(){App.renderPopup(videoId,'Lagu','SenXYZ Music',toHDCover('', videoId));});
+        }).catch(function(){App.renderPopup(videoId,'Lagu','SenxyzMusic',toHDCover('', videoId));});
     },
     renderPopup(videoId,title,artist,cover){
         if(typeof updateOG==='function') updateOG(title, cover, artist);
         var popup=document.createElement('div');popup.className='fixed inset-0 z-[300] flex items-end justify-center bg-black/60';
         popup.onclick=function(e){if(e.target===popup)popup.remove();};
-        popup.innerHTML='<div class="glass-strong w-full max-w-md rounded-t-3xl p-6 border-t border-black/20" style="animation:slideUp 0.4s ease-out forwards;"><div class="w-10 h-1 bg-black/10 rounded-full mx-auto mb-4"></div><div class="flex items-center gap-4 mb-4"><img src="'+cover+'" class="w-16 h-16 rounded-xl object-cover " onerror="this.src=\''+FI+'\'" /><div class="flex-1 truncate"><h3 class="font-bold text-black truncate">'+title+'</h3><p class="text-[#6B6558] text-sm truncate">'+artist+'</p></div></div><p class="text-black/70 text-xs mb-4 text-center">Seseorang membagikan lagu ini kepadamu</p><div class="flex gap-3"><button id="popup-play" class="flex-1 btn-chrome font-bold py-3 rounded-full active:scale-95">🎵 Putar Sekarang</button><button id="popup-later" class="px-6 py-3 glass glass-hover text-black rounded-full active:scale-95">Nanti</button></div></div>';
+        popup.innerHTML='<div class="glass-strong w-full max-w-md rounded-t-3xl p-6 border-t border-white/15" style="animation:slideUp 0.4s ease-out forwards;"><div class="w-10 h-1 bg-white/10 rounded-full mx-auto mb-4"></div><div class="flex items-center gap-4 mb-4"><img src="'+cover+'" class="w-16 h-16 rounded-xl object-cover " onerror="this.src=\''+FI+'\'" /><div class="flex-1 truncate"><h3 class="font-bold text-white truncate">'+title+'</h3><p class="text-[#B3B3B3] text-sm truncate">'+artist+'</p></div></div><p class="text-white/70 text-xs mb-4 text-center">Seseorang membagikan lagu ini kepadamu</p><div class="flex gap-3"><button id="popup-play" class="flex-1 btn-chrome font-bold py-3 rounded-full active:scale-95">🎵 Putar Sekarang</button><button id="popup-later" class="px-6 py-3 glass glass-hover text-white rounded-full active:scale-95">Nanti</button></div></div>';
         document.body.appendChild(popup);
         popup.querySelector('#popup-play').onclick=function(){popup.remove();S.ct={id:videoId,videoId:videoId,title:title,artist:artist,cover:cover,artistId:'',ytUrl:'https://youtube.com/watch?v='+videoId};S.ps='direct';S.pl=[S.ct];S.pi=0;UU();MP.show();resetLyricsUI(videoId);setTimeout(function(){FullPlayer.open();loadTrack(S.ct);},400);};
         popup.querySelector('#popup-later').onclick=function(){popup.remove();};
@@ -255,17 +255,17 @@ var App={
 
             if(isCurrent){
                 if(wrapper){
-                    wrapper.className = 'nav-icon-wrapper w-11 h-11 rounded-full flex items-center justify-center text-black btn-chrome  shadow-white/30 border-2 border-black/30 -translate-y-3.5 scale-110 transition-all duration-300';
+                    wrapper.className = 'nav-icon-wrapper w-11 h-11 rounded-full flex items-center justify-center text-white btn-chrome  shadow-white/30 border-2 border-white/20 -translate-y-3.5 scale-110 transition-all duration-300';
                 }
                 if(label){
-                    label.className = 'nav-label text-[11px] font-black text-black -translate-y-1 tracking-wider chrome-text transition-all duration-300';
+                    label.className = 'nav-label text-[11px] font-black text-white -translate-y-1 tracking-wider chrome-text transition-all duration-300';
                 }
             } else {
                 if(wrapper){
-                    wrapper.className = 'nav-icon-wrapper w-10 h-10 rounded-full flex items-center justify-center text-[#6B6558] hover:text-black bg-transparent translate-y-0 transition-all duration-300';
+                    wrapper.className = 'nav-icon-wrapper w-10 h-10 rounded-full flex items-center justify-center text-[#B3B3B3] hover:text-white bg-transparent translate-y-0 transition-all duration-300';
                 }
                 if(label){
-                    label.className = 'nav-label text-[10px] font-semibold text-[#6B6558] translate-y-0 transition-all duration-300';
+                    label.className = 'nav-label text-[10px] font-semibold text-[#B3B3B3] translate-y-0 transition-all duration-300';
                 }
             }
         });
@@ -279,74 +279,74 @@ var App={
         popup.className = 'fixed inset-0 z-[400] flex items-center justify-center bg-black/80 px-4';
         ;
         popup.innerHTML = `
-            <div class="glass-strong w-full max-w-sm rounded-3xl p-6 border border-black/20 text-center relative overflow-hidden" style="animation: slideUp 0.3s ease-out forwards;">
+            <div class="glass-strong w-full max-w-sm rounded-3xl p-6 border border-white/15 text-center relative overflow-hidden" style="animation: slideUp 0.3s ease-out forwards;">
                 <!-- Header -->
                 <div class="relative w-16 h-16 rounded-full mx-auto mb-4 bg-gradient-to-tr from-rose-500 to-amber-500 flex items-center justify-center  ">
-                    <i data-lucide="sparkles" class="w-8 h-8 text-black"></i>
+                    <i data-lucide="sparkles" class="w-8 h-8 text-white"></i>
                 </div>
                 
                 <h2 class="text-2xl font-black chrome-text mb-1">New Version v3 🚀</h2>
-                <p class="text-black/70 text-xs mb-5">Berikut adalah fitur dan pembaruan terbaru:</p>
+                <p class="text-white/70 text-xs mb-5">Berikut adalah fitur dan pembaruan terbaru:</p>
                 
                 <!-- Features list -->
                 <div class="space-y-4 text-left mb-6 max-h-[250px] overflow-y-auto pr-1">
                     <div class="flex items-start gap-3">
-                        <div class="w-6 h-6 rounded-lg bg-black/5 flex items-center justify-center shrink-0 mt-0.5">
+                        <div class="w-6 h-6 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
                             <i data-lucide="sliders" class="w-4 h-4 text-rose-400"></i>
                         </div>
                         <div>
-                            <h4 class="text-black font-bold text-sm">Equalizer Suara (Web Audio)</h4>
-                            <p class="text-[#6B6558] text-xs leading-relaxed">Sesuaikan Bass, Mid, Treble, dan gunakan berbagai Preset Keren untuk kualitas audio musik terbaik.</p>
+                            <h4 class="text-white font-bold text-sm">Equalizer Suara (Web Audio)</h4>
+                            <p class="text-[#B3B3B3] text-xs leading-relaxed">Sesuaikan Bass, Mid, Treble, dan gunakan berbagai Preset Keren untuk kualitas audio musik terbaik.</p>
                         </div>
                     </div>
                     
                     <div class="flex items-start gap-3">
-                        <div class="w-6 h-6 rounded-lg bg-black/5 flex items-center justify-center shrink-0 mt-0.5">
+                        <div class="w-6 h-6 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
                             <i data-lucide="share-2" class="w-4 h-4 text-rose-400"></i>
                         </div>
                         <div>
-                            <h4 class="text-black font-bold text-sm">Share Lagu via Link Audio Langsung</h4>
-                            <p class="text-[#6B6558] text-xs leading-relaxed">Bagikan lagu favorit Anda menggunakan link audio langsung untuk kemudahan berbagi musik.</p>
+                            <h4 class="text-white font-bold text-sm">Share Lagu via Link Audio Langsung</h4>
+                            <p class="text-[#B3B3B3] text-xs leading-relaxed">Bagikan lagu favorit Anda menggunakan link audio langsung untuk kemudahan berbagi musik.</p>
                         </div>
                     </div>
 
                     <div class="flex items-start gap-3">
-                        <div class="w-6 h-6 rounded-lg bg-black/5 flex items-center justify-center shrink-0 mt-0.5">
+                        <div class="w-6 h-6 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
                             <i data-lucide="timer" class="w-4 h-4 text-rose-400"></i>
                         </div>
                         <div>
-                            <h4 class="text-black font-bold text-sm">Timer Sleep (Pengantar Tidur)</h4>
-                            <p class="text-[#6B6558] text-xs leading-relaxed">Atur waktu putar musik otomatis sebelum tidur dengan durasi yang dapat ditentukan sendiri.</p>
+                            <h4 class="text-white font-bold text-sm">Timer Sleep (Pengantar Tidur)</h4>
+                            <p class="text-[#B3B3B3] text-xs leading-relaxed">Atur waktu putar musik otomatis sebelum tidur dengan durasi yang dapat ditentukan sendiri.</p>
                         </div>
                     </div>
 
                     <div class="flex items-start gap-3">
-                        <div class="w-6 h-6 rounded-lg bg-black/5 flex items-center justify-center shrink-0 mt-0.5">
+                        <div class="w-6 h-6 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
                             <i data-lucide="shield-check" class="w-4 h-4 text-rose-400"></i>
                         </div>
                         <div>
-                            <h4 class="text-black font-bold text-sm">Fitur Pintar: "Hentikan di Akhir Lagu"</h4>
-                            <p class="text-[#6B6558] text-xs leading-relaxed">Dilengkapi opsi agar lagu aktif Anda tetap berputar sampai selesai sebelum pemutaran otomatis berhenti tanpa memotong lagu di tengah-tengah.</p>
+                            <h4 class="text-white font-bold text-sm">Fitur Pintar: "Hentikan di Akhir Lagu"</h4>
+                            <p class="text-[#B3B3B3] text-xs leading-relaxed">Dilengkapi opsi agar lagu aktif Anda tetap berputar sampai selesai sebelum pemutaran otomatis berhenti tanpa memotong lagu di tengah-tengah.</p>
                         </div>
                     </div>
 
                     <div class="flex items-start gap-3">
-                        <div class="w-6 h-6 rounded-lg bg-black/5 flex items-center justify-center shrink-0 mt-0.5">
+                        <div class="w-6 h-6 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
                             <i data-lucide="gauge" class="w-4 h-4 text-rose-400"></i>
                         </div>
                         <div>
-                            <h4 class="text-black font-bold text-sm">Kontrol Kecepatan Putar</h4>
-                            <p class="text-[#6B6558] text-xs leading-relaxed">Memungkinkan Anda mempercepat atau memperlambat musik sesuai kebutuhan (mendukung kecepatan 0.5x, 0.75x, 1.0x (Normal), 1.25x, 1.5x, 1.75x, hingga 2.0x).</p>
+                            <h4 class="text-white font-bold text-sm">Kontrol Kecepatan Putar</h4>
+                            <p class="text-[#B3B3B3] text-xs leading-relaxed">Memungkinkan Anda mempercepat atau memperlambat musik sesuai kebutuhan (mendukung kecepatan 0.5x, 0.75x, 1.0x (Normal), 1.25x, 1.5x, 1.75x, hingga 2.0x).</p>
                         </div>
                     </div>
 
                     <div class="flex items-start gap-3">
-                        <div class="w-6 h-6 rounded-lg bg-black/5 flex items-center justify-center shrink-0 mt-0.5">
+                        <div class="w-6 h-6 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
                             <i data-lucide="zap" class="w-4 h-4 text-rose-400"></i>
                         </div>
                         <div>
-                            <h4 class="text-black font-bold text-sm">Mode "Slowed + Reverb" & "Nightcore"</h4>
-                            <p class="text-[#6B6558] text-xs leading-relaxed">Kustomisasi getaran audio dengan mengubah kecepatan musik secara instan ke gaya favorit Anda.</p>
+                            <h4 class="text-white font-bold text-sm">Mode "Slowed + Reverb" & "Nightcore"</h4>
+                            <p class="text-[#B3B3B3] text-xs leading-relaxed">Kustomisasi getaran audio dengan mengubah kecepatan musik secara instan ke gaya favorit Anda.</p>
                         </div>
                     </div>
                 </div>
@@ -366,32 +366,7 @@ var App={
     }
 };
 App.init();Home.fetch();
-
-// SPLASH SCREEN - LOGO BULAT BESAR
-(function(){
-    var sp=gid('splash-screen');
-    if(!sp)return;
-    // Ganti logo jadi bulat besar
-    var logoWrap=sp.querySelector('.logo-wrap');
-    if(logoWrap){
-        logoWrap.style.width='200px';
-        logoWrap.style.height='200px';
-        logoWrap.style.borderRadius='50%';
-    }
-    var logo=sp.querySelector('.logo');
-    if(logo){
-        logo.style.borderRadius='50%';
-        logo.style.objectFit='cover';
-    }
-    setTimeout(function(){
-        sp.classList.add('hide');
-        setTimeout(function(){ 
-            if(sp&&sp.parentNode) sp.parentNode.removeChild(sp); 
-            // Trigger V3 Update popup here
-            App.showV3Popup();
-        },350);
-    },2000);
-})();
+App.showV3Popup();
 
 var Library={
     activeTab: 'liked',
@@ -413,16 +388,16 @@ var Library={
             '</div>' +
             
             '<!-- Tabs Navigation -->' +
-            '<div class="flex gap-1 p-1 bg-black/5 rounded-2xl mb-5 border border-black/10">' +
-                '<button onclick="Library.setTab(\'liked\')" class="flex-1 py-2.5 px-2 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all ' + (isLikedTab ? 'btn-chrome text-black ' : 'text-[#6B6558] hover:text-black') + '">' +
+            '<div class="flex gap-1 p-1 bg-white/10 rounded-2xl mb-5 border border-white/10">' +
+                '<button onclick="Library.setTab(\'liked\')" class="flex-1 py-2.5 px-2 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all ' + (isLikedTab ? 'btn-chrome text-white ' : 'text-[#B3B3B3] hover:text-white') + '">' +
                     '<i data-lucide="heart" class="w-3.5 h-3.5 ' + (isLikedTab ? 'fill-current text-rose-400' : '') + '"></i>' +
                     '<span>Disukai</span>' +
                 '</button>' +
-                '<button onclick="Library.setTab(\'artists\')" class="flex-1 py-2.5 px-2 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all ' + (isArtistsTab ? 'btn-chrome text-black ' : 'text-[#6B6558] hover:text-black') + '">' +
+                '<button onclick="Library.setTab(\'artists\')" class="flex-1 py-2.5 px-2 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all ' + (isArtistsTab ? 'btn-chrome text-white ' : 'text-[#B3B3B3] hover:text-white') + '">' +
                     '<i data-lucide="user" class="w-3.5 h-3.5 ' + (isArtistsTab ? 'text-amber-400' : '') + '"></i>' +
                     '<span>Artist</span>' +
                 '</button>' +
-                '<button onclick="Library.setTab(\'playlists\')" class="flex-1 py-2.5 px-2 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all ' + (isPlaylistsTab ? 'btn-chrome text-black ' : 'text-[#6B6558] hover:text-black') + '">' +
+                '<button onclick="Library.setTab(\'playlists\')" class="flex-1 py-2.5 px-2 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all ' + (isPlaylistsTab ? 'btn-chrome text-white ' : 'text-[#B3B3B3] hover:text-white') + '">' +
                     '<i data-lucide="list-music" class="w-3.5 h-3.5 ' + (isPlaylistsTab ? 'text-blue-400' : '') + '"></i>' +
                     '<span>Playlist</span>' +
                 '</button>' +
@@ -431,24 +406,24 @@ var Library={
         if(isLikedTab){
             // LIKED SONGS TAB CONTENT
             if(likedSongs.length === 0){
-                html += '<div class="text-center text-black/70 py-16 px-4 glass rounded-3xl border border-black/10 mt-2">' +
+                html += '<div class="text-center text-white/70 py-16 px-4 glass rounded-3xl border border-white/10 mt-2">' +
                     '<div class="w-20 h-20 mx-auto mb-4 rounded-full bg-rose-500/10 flex items-center justify-center border border-rose-500/20">' +
                         '<i data-lucide="heart" class="w-10 h-10 text-rose-400 opacity-60"></i>' +
                     '</div>' +
-                    '<h3 class="text-black font-bold text-lg mb-1">Belum Ada Lagu Disukai</h3>' +
-                    '<p class="text-xs text-black/70 max-w-xs mx-auto mb-6">Klik ikon <i data-lucide="heart" class="w-3.5 h-3.5 inline text-rose-400"></i> pada Mini Player atau Full Player saat memutar lagu favoritmu.</p>' +
+                    '<h3 class="text-white font-bold text-lg mb-1">Belum Ada Lagu Disukai</h3>' +
+                    '<p class="text-xs text-white/70 max-w-xs mx-auto mb-6">Klik ikon <i data-lucide="heart" class="w-3.5 h-3.5 inline text-rose-400"></i> pada Mini Player atau Full Player saat memutar lagu favoritmu.</p>' +
                     '<button onclick="App.switch(\'search\')" class="btn-chrome px-6 py-3 font-bold rounded-full text-xs active:scale-95">🔍 Cari & Temukan Lagu</button>' +
                 '</div>';
             } else {
                 html += '<!-- Liked Songs Header Card -->' +
-                '<div class="relative overflow-hidden rounded-2xl p-5 mb-5 bg-gradient-to-r from-rose-600/30 via-purple-600/20 to-indigo-600/10 border border-black/20  flex items-center justify-between">' +
+                '<div class="relative overflow-hidden rounded-2xl p-5 mb-5 bg-gradient-to-r from-rose-600/30 via-purple-600/20 to-indigo-600/10 border border-white/15  flex items-center justify-between">' +
                     '<div class="flex items-center gap-4 min-w-0">' +
                         '<div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-rose-500 to-rose-600 flex items-center justify-center   flex-shrink-0">' +
-                            '<i data-lucide="heart" class="w-7 h-7 text-black fill-white"></i>' +
+                            '<i data-lucide="heart" class="w-7 h-7 text-white fill-white"></i>' +
                         '</div>' +
                         '<div class="truncate">' +
-                            '<h2 class="text-lg font-black text-black truncate">Lagu Disukai</h2>' +
-                            '<p class="text-xs text-[#6B6558] mt-0.5">' + likedSongs.length + ' lagu tersimpan</p>' +
+                            '<h2 class="text-lg font-black text-white truncate">Lagu Disukai</h2>' +
+                            '<p class="text-xs text-[#B3B3B3] mt-0.5">' + likedSongs.length + ' lagu tersimpan</p>' +
                         '</div>' +
                     '</div>' +
                     '<button onclick="Library.playAllLiked()" class="btn-chrome p-3.5 rounded-full   active:scale-90 flex-shrink-0" title="Putar Semua">' +
@@ -476,11 +451,11 @@ var Library={
                     } else if (isCur) {
                         iconOverlay = '<i data-lucide="pause" class="w-5 h-5 text-rose-400 fill-current"></i>';
                     } else {
-                        iconOverlay = '<i data-lucide="play" class="w-5 h-5 text-black fill-white"></i>';
+                        iconOverlay = '<i data-lucide="play" class="w-5 h-5 text-white fill-white"></i>';
                     }
 
-                    var rowBg = isPlay ? 'bg-gradient-to-r from-rose-500/20 via-rose-500/10 to-transparent border border-rose-500/30 shadow-md' : (isCur ? 'bg-black/5 border border-black/25' : 'hover:bg-black/5 border border-transparent hover:border-black/10');
-                    var titleClass = isCur ? 'text-rose-400 font-bold' : 'text-black font-bold';
+                    var rowBg = isPlay ? 'bg-gradient-to-r from-rose-500/20 via-rose-500/10 to-transparent border border-rose-500/30 shadow-md' : (isCur ? 'bg-white/10 border border-white/15' : 'hover:bg-white/10 border border-transparent hover:border-white/10');
+                    var titleClass = isCur ? 'text-rose-400 font-bold' : 'text-white font-bold';
 
                     html += '<div class="flex items-center gap-3 p-2.5 rounded-2xl active:scale-[0.99] transition-all group ' + rowBg + '">' +
                         '<div onclick="Library.playLikedIndex(' + i + ')" class="flex items-center gap-3 flex-1 min-w-0 cursor-pointer">' +
@@ -492,13 +467,13 @@ var Library={
                             '</div>' +
                             '<div class="truncate flex-1">' +
                                 '<p class="text-sm truncate transition-colors ' + titleClass + '">' + es(s.title) + '</p>' +
-                                '<p class="text-black/70 text-xs truncate mt-0.5">' + es(s.artist) + '</p>' +
+                                '<p class="text-white/70 text-xs truncate mt-0.5">' + es(s.artist) + '</p>' +
                             '</div>' +
                         '</div>' +
                         '<button onclick="toggleLikeSong(' + es(JSON.stringify(s)).replace(/"/g, '&quot;') + ')" class="p-2 text-rose-500 hover:scale-110 active:scale-90 transition-all" title="Hapus dari Lagu Disukai">' +
                             '<i data-lucide="heart" class="w-5 h-5 fill-rose-500"></i>' +
                         '</button>' +
-                        '<button onclick="showPlaylistPicker(' + es(JSON.stringify(s)).replace(/"/g, '&quot;') + ')" class="p-2 text-black/70 hover:text-black active:scale-90 transition-all" title="Tambah ke Playlist">' +
+                        '<button onclick="showPlaylistPicker(' + es(JSON.stringify(s)).replace(/"/g, '&quot;') + ')" class="p-2 text-white/70 hover:text-white active:scale-90 transition-all" title="Tambah ke Playlist">' +
                             '<i data-lucide="plus-circle" class="w-5 h-5"></i>' +
                         '</button>' +
                     '</div>';
@@ -509,23 +484,23 @@ var Library={
         } else if (isArtistsTab) {
             // ARTISTS TAB CONTENT
             if(likedArtists.length === 0){
-                html += '<div class="text-center text-black/70 py-16 px-4 glass rounded-3xl border border-black/10 mt-2">' +
+                html += '<div class="text-center text-white/70 py-16 px-4 glass rounded-3xl border border-white/10 mt-2">' +
                     '<div class="w-20 h-20 mx-auto mb-4 rounded-full bg-amber-500/10 flex items-center justify-center border border-amber-500/20">' +
                         '<i data-lucide="user" class="w-10 h-10 text-amber-400 opacity-60"></i>' +
                     '</div>' +
-                    '<h3 class="text-black font-bold text-lg mb-1">Belum Ada Artist Disukai</h3>' +
-                    '<p class="text-xs text-black/70 max-w-xs mx-auto mb-6">Sukainya artist favoritmu untuk melihatnya di sini.</p>' +
+                    '<h3 class="text-white font-bold text-lg mb-1">Belum Ada Artist Disukai</h3>' +
+                    '<p class="text-xs text-white/70 max-w-xs mx-auto mb-6">Sukainya artist favoritmu untuk melihatnya di sini.</p>' +
                     '<button onclick="App.switch(\'search\')" class="btn-chrome px-6 py-3 font-bold rounded-full text-xs active:scale-95">🔍 Cari Artist</button>' +
                 '</div>';
             } else {
                 html += '<div class="grid grid-cols-2 gap-3">';
                 likedArtists.forEach(function(a){
                     html += '<div onclick="Artist.open(\'' + es(a.artistId) + '\', \'' + esJs(a.name) + '\')" class="glass glass-hover rounded-2xl p-4 cursor-pointer active:scale-95 transition-all text-center flex flex-col items-center justify-center">' +
-                        '<div class="relative w-24 h-24 mb-3 rounded-full overflow-hidden  border-2 border-black/20">' +
+                        '<div class="relative w-24 h-24 mb-3 rounded-full overflow-hidden  border-2 border-white/15">' +
                             '<img src="' + a.thumbnail + '" class="w-full h-full object-cover" onerror="this.src=\'' + FI + '\'" />' +
                         '</div>' +
-                        '<h3 class="font-bold text-sm truncate text-black w-full">' + es(a.name) + '</h3>' +
-                        '<p class="text-black/70 text-[10px] mt-1 uppercase tracking-wider">Artist</p>' +
+                        '<h3 class="font-bold text-sm truncate text-white w-full">' + es(a.name) + '</h3>' +
+                        '<p class="text-white/70 text-[10px] mt-1 uppercase tracking-wider">Artist</p>' +
                     '</div>';
                 });
                 html += '</div>';
@@ -535,10 +510,10 @@ var Library={
             html += '<button onclick="Library.createNew()" class="w-full btn-chrome font-bold py-3.5 rounded-2xl active:scale-95 mb-5 flex items-center justify-center gap-2 ">+ Buat Playlist Baru</button>';
             
             if(pls.length === 0){
-                html += '<div class="text-center text-black/70 py-16 px-4 glass rounded-3xl border border-black/10 mt-2">' +
-                    '<i data-lucide="list-music" class="w-16 h-16 mx-auto mb-4 opacity-30 text-black"></i>' +
-                    '<h3 class="text-black font-bold text-lg mb-1">Belum Ada Playlist</h3>' +
-                    '<p class="text-xs text-black/70 max-w-xs mx-auto mb-5">Buat playlist pertamamu dan kumpulkan lagu-lagu favoritmu di satu tempat.</p>' +
+                html += '<div class="text-center text-white/70 py-16 px-4 glass rounded-3xl border border-white/10 mt-2">' +
+                    '<i data-lucide="list-music" class="w-16 h-16 mx-auto mb-4 opacity-30 text-white"></i>' +
+                    '<h3 class="text-white font-bold text-lg mb-1">Belum Ada Playlist</h3>' +
+                    '<p class="text-xs text-white/70 max-w-xs mx-auto mb-5">Buat playlist pertamamu dan kumpulkan lagu-lagu favoritmu di satu tempat.</p>' +
                 '</div>';
             } else {
                 html += '<div class="grid grid-cols-2 gap-3">';
@@ -549,8 +524,8 @@ var Library={
                                 '<button onclick="event.stopPropagation();Library.showActions(\'' + p.id + '\')" class="absolute top-2 right-2 bg-black/60 hover:bg-black/80 rounded-full p-2 active:scale-90 transition-all " title="Opsi Playlist"><i data-lucide="more-vertical" class="w-4 h-4 text-white"></i></button>' +
                             (p.songs.length > 0 ? '<button onclick="event.stopPropagation();Library.playSong(\'' + p.id + '\',0)" class="absolute bottom-2 right-2 btn-chrome rounded-full p-2.5  shadow-black/40 active:scale-90" title="Putar"><i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i></button>' : '') +
                         '</div>' +
-                        '<h3 class="font-bold text-sm truncate text-black">' + es(p.name) + '</h3>' +
-                        '<p class="text-black/70 text-xs mt-0.5">' + p.songs.length + ' lagu</p>' +
+                        '<h3 class="font-bold text-sm truncate text-white">' + es(p.name) + '</h3>' +
+                        '<p class="text-white/70 text-xs mt-0.5">' + p.songs.length + ' lagu</p>' +
                     '</div>';
                 });
                 html += '</div>';
@@ -590,7 +565,7 @@ var Library={
     },
     createNew(){
         var popup=document.createElement('div');popup.className='fixed inset-0 z-[300] flex items-end justify-center bg-black/60';
-        popup.innerHTML='<div class="glass-strong w-full max-w-md rounded-t-3xl p-6 border-t border-black/20" style="animation:slideUp 0.3s ease-out forwards;"><div class="w-10 h-1 bg-black/10 rounded-full mx-auto mb-4"></div><h3 class="font-bold text-black mb-4">Buat Playlist Baru</h3><input id="pl-name" class="w-full glass-input text-black rounded-xl px-4 py-3 mb-3 focus:outline-none" placeholder="Nama Playlist" /><input id="pl-image" type="file" accept="image/*" class="w-full text-sm text-black/70 mb-4" /><div class="flex gap-3"><button id="pl-create" class="flex-1 btn-chrome font-bold py-3 rounded-full">Buat</button><button onclick="this.closest(\'.fixed\').remove()" class="px-6 py-3 glass glass-hover text-black rounded-full">Batal</button></div></div>';
+        popup.innerHTML='<div class="glass-strong w-full max-w-md rounded-t-3xl p-6 border-t border-white/15" style="animation:slideUp 0.3s ease-out forwards;"><div class="w-10 h-1 bg-white/10 rounded-full mx-auto mb-4"></div><h3 class="font-bold text-white mb-4">Buat Playlist Baru</h3><input id="pl-name" class="w-full glass-input text-white rounded-xl px-4 py-3 mb-3 focus:outline-none" placeholder="Nama Playlist" /><input id="pl-image" type="file" accept="image/*" class="w-full text-sm text-white/70 mb-4" /><div class="flex gap-3"><button id="pl-create" class="flex-1 btn-chrome font-bold py-3 rounded-full">Buat</button><button onclick="this.closest(\'.fixed\').remove()" class="px-6 py-3 glass glass-hover text-white rounded-full">Batal</button></div></div>';
         document.body.appendChild(popup);
         popup.querySelector('#pl-create').onclick=function(){
             var name=gid('pl-name').value.trim()||'Playlist Baru';
@@ -603,10 +578,10 @@ var Library={
         var pls=getUserPlaylists();var pl=pls.find(function(p){return p.id===id;});if(!pl)return;
         var popup=document.createElement('div');popup.className='fixed inset-0 z-[300] flex items-end justify-center bg-black/60';
         popup.onclick=function(e){if(e.target===popup)popup.remove();};
-        popup.innerHTML='<div class="w-full max-w-md rounded-t-3xl p-6 border-t border-black/20 glass-strong" style="animation:slideUp 0.3s ease-out forwards; background: var(--bg-color);">'+
-            '<div class="w-10 h-1 bg-black/10 rounded-full mx-auto mb-4"></div>'+
-            '<div class="flex items-center gap-3 mb-5"><img src="'+(pl.image||(pl.songs.length>0?pl.songs[0].cover:FI))+'" class="w-12 h-12 rounded-lg object-cover" onerror="this.src=\''+FI+'\'" /><div class="truncate"><h3 class="font-bold text-black truncate">'+es(pl.name)+'</h3><p class="text-black/70 text-xs">'+pl.songs.length+' lagu</p></div></div>'+
-            '<button onclick="this.closest(\'.fixed\').remove();Library.editPlaylist(\''+id+'\')" class="w-full text-left p-4 rounded-xl hover:bg-black/5 flex items-center gap-3 mb-1"><i data-lucide="pencil" class="w-5 h-5 text-black"></i><span class="font-medium text-black">Edit Playlist</span></button>'+
+        popup.innerHTML='<div class="w-full max-w-md rounded-t-3xl p-6 border-t border-white/15 glass-strong" style="animation:slideUp 0.3s ease-out forwards; background: var(--bg-color);">'+
+            '<div class="w-10 h-1 bg-white/10 rounded-full mx-auto mb-4"></div>'+
+            '<div class="flex items-center gap-3 mb-5"><img src="'+(pl.image||(pl.songs.length>0?pl.songs[0].cover:FI))+'" class="w-12 h-12 rounded-lg object-cover" onerror="this.src=\''+FI+'\'" /><div class="truncate"><h3 class="font-bold text-white truncate">'+es(pl.name)+'</h3><p class="text-white/70 text-xs">'+pl.songs.length+' lagu</p></div></div>'+
+            '<button onclick="this.closest(\'.fixed\').remove();Library.editPlaylist(\''+id+'\')" class="w-full text-left p-4 rounded-xl hover:bg-white/10 flex items-center gap-3 mb-1"><i data-lucide="pencil" class="w-5 h-5 text-white"></i><span class="font-medium text-white">Edit Playlist</span></button>'+
             '<button onclick="this.closest(\'.fixed\').remove();Library.confirmDelete(\''+id+'\')" class="w-full text-left p-4 rounded-xl hover:bg-red-500/10 flex items-center gap-3"><i data-lucide="trash-2" class="w-5 h-5 text-red-400"></i><span class="font-medium text-red-400">Hapus Playlist</span></button>'+
         '</div>';
         document.body.appendChild(popup);lucide.createIcons();
@@ -614,7 +589,7 @@ var Library={
     editPlaylist(id){
         var pls=getUserPlaylists();var pl=pls.find(function(p){return p.id===id;});if(!pl)return;
         var popup=document.createElement('div');popup.className='fixed inset-0 z-[300] flex items-end justify-center bg-black/60';
-        popup.innerHTML='<div class="glass-strong w-full max-w-md rounded-t-3xl p-6 border-t border-black/20" style="animation:slideUp 0.3s ease-out forwards;"><div class="w-10 h-1 bg-black/10 rounded-full mx-auto mb-4"></div><h3 class="font-bold text-black mb-4">Edit Playlist</h3><input id="pl-edit-name" class="w-full glass-input text-black rounded-xl px-4 py-3 mb-3 focus:outline-none" placeholder="Nama Playlist" value="'+es(pl.name).replace(/"/g,'&quot;')+'" /><input id="pl-edit-image" type="file" accept="image/*" class="w-full text-sm text-black/70 mb-4" /><div class="flex gap-3"><button id="pl-edit-save" class="flex-1 btn-chrome font-bold py-3 rounded-full">Simpan</button><button onclick="this.closest(\'.fixed\').remove()" class="px-6 py-3 glass glass-hover text-black rounded-full">Batal</button></div></div>';
+        popup.innerHTML='<div class="glass-strong w-full max-w-md rounded-t-3xl p-6 border-t border-white/15" style="animation:slideUp 0.3s ease-out forwards;"><div class="w-10 h-1 bg-white/10 rounded-full mx-auto mb-4"></div><h3 class="font-bold text-white mb-4">Edit Playlist</h3><input id="pl-edit-name" class="w-full glass-input text-white rounded-xl px-4 py-3 mb-3 focus:outline-none" placeholder="Nama Playlist" value="'+es(pl.name).replace(/"/g,'&quot;')+'" /><input id="pl-edit-image" type="file" accept="image/*" class="w-full text-sm text-white/70 mb-4" /><div class="flex gap-3"><button id="pl-edit-save" class="flex-1 btn-chrome font-bold py-3 rounded-full">Simpan</button><button onclick="this.closest(\'.fixed\').remove()" class="px-6 py-3 glass glass-hover text-white rounded-full">Batal</button></div></div>';
         document.body.appendChild(popup);
         popup.querySelector('#pl-edit-save').onclick=function(){
             var name=gid('pl-edit-name').value.trim()||pl.name;
@@ -626,7 +601,7 @@ var Library={
     confirmDelete(id){
         var pls=getUserPlaylists();var pl=pls.find(function(p){return p.id===id;});if(!pl)return;
         var popup=document.createElement('div');popup.className='fixed inset-0 z-[300] flex items-end justify-center bg-black/60';
-        popup.innerHTML='<div class="glass-strong w-full max-w-md rounded-t-3xl p-6 border-t border-black/20" style="animation:slideUp 0.3s ease-out forwards;"><div class="w-10 h-1 bg-black/10 rounded-full mx-auto mb-4"></div><h3 class="font-bold text-black mb-2">Hapus "'+es(pl.name)+'"?</h3><p class="text-black/70 text-sm mb-5">Playlist ini akan dihapus permanen dan tidak bisa dikembalikan.</p><div class="flex gap-3"><button onclick="deleteUserPlaylist(\''+id+'\');this.closest(\'.fixed\').remove();Library.render();Library.close();showToast(\'🗑️ Playlist dihapus\')" class="flex-1 bg-red-500 hover:bg-red-600 text-black font-bold py-3 rounded-full active:scale-95">Hapus</button><button onclick="this.closest(\'.fixed\').remove()" class="px-6 py-3 glass glass-hover text-black rounded-full">Batal</button></div></div>';
+        popup.innerHTML='<div class="glass-strong w-full max-w-md rounded-t-3xl p-6 border-t border-white/15" style="animation:slideUp 0.3s ease-out forwards;"><div class="w-10 h-1 bg-white/10 rounded-full mx-auto mb-4"></div><h3 class="font-bold text-white mb-2">Hapus "'+es(pl.name)+'"?</h3><p class="text-white/70 text-sm mb-5">Playlist ini akan dihapus permanen dan tidak bisa dikembalikan.</p><div class="flex gap-3"><button onclick="deleteUserPlaylist(\''+id+'\');this.closest(\'.fixed\').remove();Library.render();Library.close();showToast(\'🗑️ Playlist dihapus\')" class="flex-1 bg-red-500 hover:bg-red-600 text-white font-bold py-3 rounded-full active:scale-95">Hapus</button><button onclick="this.closest(\'.fixed\').remove()" class="px-6 py-3 glass glass-hover text-white rounded-full">Batal</button></div></div>';
         document.body.appendChild(popup);
     },
     handleScroll(){
@@ -650,7 +625,7 @@ var Library={
         if(!modal) {
             modal = document.createElement('div');
             modal.id = 'library-modal';
-            modal.className = 'fixed inset-0 bg-[#FFFFFF] flex flex-col z-[100]';
+            modal.className = 'fixed inset-0 bg-[#121212] flex flex-col z-[100]';
             modal.style.animation = 'slideUp 0.3s ease-out forwards';
             document.body.appendChild(modal);
         }
@@ -658,7 +633,7 @@ var Library={
         
         var html=`
             <div class="flex items-center gap-3 p-4 pt-safe bg-transparent absolute top-0 left-0 w-full z-[100] transition-all" id="library-header">
-                <button onclick="Library.close()" class="glass glass-hover rounded-full text-white p-3 active:scale-90 shadow-md bg-black/70 border-black"><i data-lucide="arrow-left" class="w-6 h-6"></i></button>
+                <button onclick="Library.close()" class="glass glass-hover rounded-full text-white p-3 active:scale-90 shadow-md bg-black/70 border-white/20"><i data-lucide="arrow-left" class="w-6 h-6"></i></button>
                 <div class="flex-1"></div>
                 <div class="flex items-center gap-1 bg-black/70 rounded-full shadow-md">
                     <button onclick="Library.editPlaylist('${id}')" class="text-white hover:text-white p-2.5 active:scale-90" title="Edit Playlist"><i data-lucide="pencil" class="w-5 h-5"></i></button>
@@ -668,7 +643,7 @@ var Library={
             <div class="flex-1 overflow-y-auto hide-scrollbar pb-36 relative" id="library-content" onscroll="Library.handleScroll()">
                 <div class="relative w-full aspect-square md:aspect-video max-h-[50vh] overflow-hidden -mt-20 mb-6">
                     <img src="${pl.image||(pl.songs.length>0?pl.songs[0].cover:FI)}" class="w-full h-full object-cover" onerror="this.src='${FI}'" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#12100C] via-[#12100C]/60 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/60 to-transparent"></div>
                     <div class="absolute bottom-6 left-6 right-6 flex flex-col justify-end items-center text-center z-10">
                         <img src="${pl.image||(pl.songs.length>0?pl.songs[0].cover:FI)}" class="w-32 h-32 md:w-48 md:h-48 rounded-xl  object-cover border-2 border-white mb-4" onerror="this.src='${FI}'" />
                         <div>
@@ -679,11 +654,11 @@ var Library={
                     </div>
                 </div>
                 <div class="px-6 mb-6 flex items-center gap-4">
-                    ${pl.songs.length>0?`<button onclick="Library.playSong('${id}',0)" class="bg-white hover:bg-gray-200 text-black w-14 h-14 rounded-full flex items-center justify-center active:scale-95 transition-all  shadow-white/20"><i data-lucide="play" class="w-7 h-7 fill-current ml-1"></i></button><button onclick="Library.shufflePlaylist('${id}')" class="text-black/70 hover:text-black p-3 rounded-full active:scale-95 bg-black/5 transition-all" title="Acak Urutan (Shuffle)"><i data-lucide="shuffle" class="w-6 h-6"></i></button>`:''}
+                    ${pl.songs.length>0?`<button onclick="Library.playSong('${id}',0)" class="bg-white hover:bg-gray-200 text-black w-14 h-14 rounded-full flex items-center justify-center active:scale-95 transition-all  shadow-white/20"><i data-lucide="play" class="w-7 h-7 fill-current ml-1"></i></button><button onclick="Library.shufflePlaylist('${id}')" class="text-white/70 hover:text-white p-3 rounded-full active:scale-95 bg-white/10 transition-all" title="Acak Urutan (Shuffle)"><i data-lucide="shuffle" class="w-6 h-6"></i></button>`:''}
                 </div>
         `;
         if(pl.songs.length===0){
-            html+='<div class="text-center text-black/70 mt-10"><p>Belum ada lagu</p></div>';
+            html+='<div class="text-center text-white/70 mt-10"><p>Belum ada lagu</p></div>';
         } else {
             html+='<div id="playlist-songs-list" class="space-y-1 px-4">';
             pl.songs.forEach(function(s,i){
@@ -703,13 +678,13 @@ var Library={
                 } else if (isCur) {
                     iconOverlay = '<i data-lucide="pause" class="w-4 h-4 text-rose-400 fill-current"></i>';
                 } else {
-                    iconOverlay = '<i data-lucide="play" class="w-4 h-4 text-black fill-white"></i>';
+                    iconOverlay = '<i data-lucide="play" class="w-4 h-4 text-white fill-white"></i>';
                 }
 
-                var rowBg = isPlay ? 'bg-gradient-to-r from-rose-500/20 via-rose-500/10 to-transparent border border-rose-500/30 shadow-md' : (isCur ? 'bg-black/5 border border-black/25' : 'hover:bg-black/5 border border-transparent');
-                var titleClass = isCur ? 'text-rose-400 font-bold' : 'text-black font-medium';
+                var rowBg = isPlay ? 'bg-gradient-to-r from-rose-500/20 via-rose-500/10 to-transparent border border-rose-500/30 shadow-md' : (isCur ? 'bg-white/10 border border-white/15' : 'hover:bg-white/10 border border-transparent');
+                var titleClass = isCur ? 'text-rose-400 font-bold' : 'text-white font-medium';
 
-                html+='<div class="flex items-center gap-2 p-2 rounded-lg active:scale-[0.98] ' + rowBg + '"><div onclick="Library.playSong(\''+id+'\','+i+')" class="flex items-center gap-3 flex-1 cursor-pointer overflow-hidden"><div class="relative w-10 h-10 rounded overflow-hidden shrink-0"><img src="'+s.cover+'" class="w-full h-full object-cover" onerror="this.src=\'' + FI + '\'" /><div class="absolute inset-0 bg-black/80 ' + (isCur ? 'opacity-100' : 'opacity-0 group-hover:opacity-100') + ' transition-all flex items-center justify-center">' + iconOverlay + '</div></div><div class="truncate flex-1 min-w-0"><p class="text-sm truncate ' + titleClass + '">'+es(s.title)+'</p><p class="text-black/70 text-xs truncate">'+es(s.artist)+'</p></div></div><button onclick="Library.removeSong(\''+id+'\','+i+')" class="text-black/70 hover:text-red-400 p-2 active:scale-90 shrink-0" title="Hapus"><i data-lucide="x" class="w-5 h-5"></i></button></div>';
+                html+='<div class="flex items-center gap-2 p-2 rounded-lg active:scale-[0.98] ' + rowBg + '"><div onclick="Library.playSong(\''+id+'\','+i+')" class="flex items-center gap-3 flex-1 cursor-pointer overflow-hidden"><div class="relative w-10 h-10 rounded overflow-hidden shrink-0"><img src="'+s.cover+'" class="w-full h-full object-cover" onerror="this.src=\'' + FI + '\'" /><div class="absolute inset-0 bg-black/80 ' + (isCur ? 'opacity-100' : 'opacity-0 group-hover:opacity-100') + ' transition-all flex items-center justify-center">' + iconOverlay + '</div></div><div class="truncate flex-1 min-w-0"><p class="text-sm truncate ' + titleClass + '">'+es(s.title)+'</p><p class="text-white/70 text-xs truncate">'+es(s.artist)+'</p></div></div><button onclick="Library.removeSong(\''+id+'\','+i+')" class="text-white/70 hover:text-red-400 p-2 active:scale-90 shrink-0" title="Hapus"><i data-lucide="x" class="w-5 h-5"></i></button></div>';
             });
             html+='</div>';
         }
@@ -759,7 +734,7 @@ var Library={
             } else if (isCur) {
                 iconOverlay = '<i data-lucide="pause" class="w-4 h-4 text-rose-400 fill-current"></i>';
             } else {
-                iconOverlay = '<i data-lucide="play" class="w-4 h-4 text-black fill-white"></i>';
+                iconOverlay = '<i data-lucide="play" class="w-4 h-4 text-white fill-white"></i>';
             }
 
             var coverOverlay = el.querySelector('.relative.w-10 .absolute');
@@ -768,12 +743,12 @@ var Library={
                 coverOverlay.className = 'absolute inset-0 bg-black/80 ' + (isCur ? 'opacity-100' : 'opacity-0 group-hover:opacity-100') + ' transition-all flex items-center justify-center';
             }
 
-            var rowBg = isPlay ? 'bg-gradient-to-r from-rose-500/20 via-rose-500/10 to-transparent border border-rose-500/30 shadow-md' : (isCur ? 'bg-black/5 border border-black/25' : 'hover:bg-black/5 border border-transparent');
+            var rowBg = isPlay ? 'bg-gradient-to-r from-rose-500/20 via-rose-500/10 to-transparent border border-rose-500/30 shadow-md' : (isCur ? 'bg-white/10 border border-white/15' : 'hover:bg-white/10 border border-transparent');
             el.className = 'flex items-center gap-2 p-2 rounded-lg active:scale-[0.98] ' + rowBg;
 
             var titleEl = el.querySelector('p');
             if (titleEl) {
-                titleEl.className = 'text-sm truncate ' + (isCur ? 'text-rose-400 font-bold' : 'text-black font-medium');
+                titleEl.className = 'text-sm truncate ' + (isCur ? 'text-rose-400 font-bold' : 'text-white font-medium');
             }
         }
         lucide.createIcons();

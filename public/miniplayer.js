@@ -2,7 +2,7 @@ var MP={
     init(){
         gid('mini-container').innerHTML=`
         <div id="mini-player" class="hidden fixed left-3 right-3 sm:left-auto sm:right-6 sm:w-96 z-[160]" style="bottom:75px;transition:transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);transform:translateY(150px);">
-            <div id="mini-player-inner" onclick="FullPlayer.open()" class="rounded-full px-3 py-2 flex items-center gap-3 cursor-pointer active:scale-[0.98] transition-all relative overflow-hidden bg-[#12100C] border-[3px] border-black shadow-[5px_5px_0_#1FE356] group">
+            <div id="mini-player-inner" onclick="FullPlayer.open()" class="rounded-full px-3 py-2 flex items-center gap-3 cursor-pointer active:scale-[0.98] transition-all relative overflow-hidden bg-gradient-to-r from-[#2a2a2a] to-[#121212] border border-white/10 group">
                 
                 <!-- Beat Visualizer Ambient Background (Khusus Beat) -->
                 <div id="mini-beats-bg" class="absolute inset-0 pointer-events-none opacity-40 transition-opacity duration-500 overflow-hidden rounded-full z-0 hidden">
@@ -13,7 +13,7 @@ var MP={
                 <div class="relative w-11 h-11 shrink-0 flex items-center justify-center z-10" onclick="FullPlayer.open(); if(typeof event !== 'undefined') event.stopPropagation();">
                     <svg class="w-11 h-11 -rotate-90 pointer-events-none absolute inset-0 z-10" viewBox="0 0 48 48">
                         <circle cx="24" cy="24" r="21" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2.5"></circle>
-                        <circle id="mini-circle-progress" cx="24" cy="24" r="21" fill="none" stroke="#FF5714" stroke-width="2.5" stroke-dasharray="131.95" stroke-dashoffset="131.95" stroke-linecap="round" class="transition-all duration-150"></circle>
+                        <circle id="mini-circle-progress" cx="24" cy="24" r="21" fill="none" stroke="#1ED760" stroke-width="2.5" stroke-dasharray="131.95" stroke-dashoffset="131.95" stroke-linecap="round" class="transition-all duration-150"></circle>
                     </svg>
                     <div class="w-[34px] h-[34px] rounded-full overflow-hidden  z-0 border border-white/10">
                         <img id="mini-cover" src="" class="w-full h-full object-cover rounded-full spin-record" style="animation-play-state: paused;" />
@@ -23,7 +23,7 @@ var MP={
                 <!-- Meta Info Judul & Artis (Lingkaran Putih Area) -->
                 <div class="flex-1 min-w-0 z-10">
                     <div id="mini-title" class="font-bold text-xs sm:text-sm text-white truncate drop-shadow-sm">Pilih lagu</div>
-                    <div id="mini-artist" class="text-[#6B6558] text-[11px] truncate mt-0.5"></div>
+                    <div id="mini-artist" class="text-[#B3B3B3] text-[11px] truncate mt-0.5"></div>
                 </div>
 
                 <!-- Controls: Play/Pause and Heart -->
@@ -33,7 +33,7 @@ var MP={
                             <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
                         </div>
                     </button>
-                    <button id="mini-like-btn" onclick="toggleCurrentLike(); if(typeof event !== 'undefined') event.stopPropagation();" class="text-[#6B6558] hover:text-rose-400 active:scale-90 p-1.5 cursor-pointer" title="Sukai Lagu">
+                    <button id="mini-like-btn" onclick="toggleCurrentLike(); if(typeof event !== 'undefined') event.stopPropagation();" class="text-[#B3B3B3] hover:text-rose-400 active:scale-90 p-1.5 cursor-pointer" title="Sukai Lagu">
                         <i data-lucide="heart" class="w-5 h-5"></i>
                     </button>
                 </div>
@@ -83,7 +83,7 @@ var MP={
         var secondary = colors[1] || primary;
         var tertiary = colors[2] || primary;
         var inner = gid("mini-player-inner");
-        if (inner) inner.style.background = "linear-gradient(to right, " + "color-mix(in srgb, " + tertiary + " 30%, #12100C), #12100C 80%)";
+        if (inner) inner.style.background = "linear-gradient(to right, " + "color-mix(in srgb, " + tertiary + " 30%, #121212), #121212 80%)";
         if (typeof S !== 'undefined') S.currentAccentColor = primary;
 
         var circleProgress = gid('mini-circle-progress');

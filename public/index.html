@@ -11,25 +11,25 @@
     <meta charset="UTF-8">
     <meta name="referrer" content="no-referrer">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" content="#FFFFFF">
-    <title>SenXYZ Music</title>
+    <meta name="theme-color" content="#121212">
+    <title>SenxyzMusic</title>
     <link rel="icon" type="image/png" href="/logo.png">
     <link rel="apple-touch-icon" href="/logo.png">
     <link rel="manifest" href="/manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="SenXYZ Music">
+    <meta name="apple-mobile-web-app-title" content="SenxyzMusic">
     <meta name="mobile-web-app-capable" content="yes">
     
     <!-- Open Graph Tags -->
-    <meta property="og:title" content="SenXYZ Music">
-    <meta property="og:description" content="SenXYZ Music - Web Music Player">
+    <meta property="og:title" content="SenxyzMusic">
+    <meta property="og:description" content="SenxyzMusic - Web Music Player">
     <meta property="og:type" content="website">
     <meta property="og:url" content="/">
     <meta property="og:image" content="https://www.gobox.my.id/file/uZKDQkZ3c5VK.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="SenXYZ Music">
-    <meta name="twitter:description" content="SenXYZ Music - Web Music Player">
+    <meta name="twitter:title" content="SenxyzMusic">
+    <meta name="twitter:description" content="SenxyzMusic - Web Music Player">
     <meta name="twitter:image" content="https://www.gobox.my.id/file/uZKDQkZ3c5VK.png">
 
     <script src="https://cdn.tailwindcss.com"></script>
@@ -41,236 +41,126 @@
         * { -webkit-tap-highlight-color: transparent; }
 
         :root {
-            --bg-color: #FFFFFF;
-            --surface-color: #FFFFFF;
-            --text-primary: #12100C;
-            --text-secondary: #5B564C;
-            --nm-shadow-flat: 7px 7px 0 #1FE356;
-            --nm-shadow-inset: 3px 3px 0 #1FE356;
-            --nm-shadow-flat-sm: 5px 5px 0 #1FE356;
-            --nm-shadow-inset-sm: 2px 2px 0 #1FE356;
-            --border-color: #12100C;
-            --border-w: 3px;
-            --accent-yellow: #FF5714;
-            --accent-pink: #5C34DC;
-            --accent-teal: #1FE356;
-            --accent-blue: #2F6FED;
+            --bg-color: #121212;
+            --surface-color: #181818;
+            --surface-2: #232323;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B3B3B3;
+            --accent: #1ED760;
+            --accent-hover: #1FDF64;
+            --border-color: rgba(255,255,255,0.08);
         }
 
         html, body { background: var(--bg-color); color: var(--text-primary); font-family: 'Space Grotesk', system-ui, sans-serif; transition: background 0.4s ease, color 0.4s ease; }
-        h1, h2, h3, .chrome-text, .font-black { font-family: 'Archivo Black', 'Space Grotesk', sans-serif; letter-spacing: -0.01em; }
+        h1, h2, h3, .chrome-text, .font-black { font-family: 'Space Grotesk', sans-serif; font-weight: 800; letter-spacing: -0.02em; }
         .font-mono, .eyebrow, .nb-mono { font-family: 'JetBrains Mono', monospace; }
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         .pb-safe { padding-bottom: env(safe-area-inset-bottom, 20px); }
         .pt-safe { padding-top: max(2.5rem, env(safe-area-inset-top)); }
         .fill-current { fill: currentColor; }
-        .filter-tab.active { background: var(--text-primary) !important; color: var(--bg-color) !important; box-shadow: var(--nm-shadow-flat-sm); transform: rotate(-1.5deg); }
+        .filter-tab.active { background: var(--accent) !important; color: #000 !important; }
 
-        /* ===== Comic / Sticker Design System ===== */
+        /* ===== Spotify-inspired Design System ===== */
         .app-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--bg-color);}
         .app-bg span{display:none;}
 
-        /* Sticker decoration shapes (star / plus / speed-lines) reused across screens */
-        .sticker-star, .sticker-plus { position: absolute; pointer-events: none; z-index: 5; filter: drop-shadow(2px 2px 0 #12100C); }
-        .sticker-speedlines { position: absolute; pointer-events: none; z-index: 1; opacity: 0.9; }
+        .sticker-star, .sticker-plus, .sticker-speedlines { display: none; }
 
         .chip-sticker {
             position: relative;
-            background: var(--surface-color);
-            border: var(--border-w) solid var(--border-color);
-            box-shadow: 4px 4px 0 #1FE356;
-            border-radius: 0.9rem;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            background: var(--surface-2);
+            border: none;
+            box-shadow: none;
+            border-radius: 999px;
+            transition: transform 0.15s ease, background 0.15s ease;
         }
-        .chip-sticker::after {
-            content: '';
-            position: absolute;
-            top: -1px; right: -1px;
-            width: 12px; height: 12px;
-            background: var(--bg-color);
-            border-left: var(--border-w) solid var(--border-color);
-            border-bottom: var(--border-w) solid var(--border-color);
-            border-bottom-left-radius: 6px;
-            clip-path: polygon(0 0, 100% 0, 100% 100%);
-        }
+        .chip-sticker::after { content: none; }
         .chip-sticker.active {
-            background: var(--text-primary);
-            box-shadow: 4px 4px 0 #FF5714;
+            background: var(--accent);
+            color: #000 !important;
         }
-        .chip-sticker.active::after { background: var(--text-primary); }
-        .chip-sticker:active { transform: translate(3px,3px) !important; box-shadow: 1px 1px 0 #1FE356; }
-        .chip-r1 { transform: rotate(-2deg); }
-        .chip-r2 { transform: rotate(1.5deg); }
-        .chip-r3 { transform: rotate(-1deg); }
-        .chip-r0 { transform: rotate(0.5deg); }
+        .chip-sticker:active { transform: scale(0.96); }
+        .chip-r1, .chip-r2, .chip-r3, .chip-r0 { transform: none; }
 
         .icon-badge-pin {
             display: inline-flex; align-items: center; justify-content: center;
             width: 18px; height: 18px; border-radius: 50%;
-            border: 2px solid var(--border-color);
+            border: none;
             flex-shrink: 0;
         }
 
         .glass {
             background: var(--surface-color);
-            box-shadow: var(--nm-shadow-flat);
-            border: var(--border-w) solid var(--border-color);
-            border-radius: 1.1rem;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            box-shadow: none;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            transition: transform 0.15s ease, background 0.15s ease;
         }
         .glass-hover {
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            transition: background 0.15s ease;
         }
         .glass-hover:hover {
-            box-shadow: var(--nm-shadow-inset);
-            transform: translate(3px, 3px) rotate(-0.5deg);
+            background: var(--surface-2);
         }
         .glass-strong {
             background: var(--surface-color);
-            box-shadow: var(--nm-shadow-flat);
-            border: var(--border-w) solid var(--border-color);
+            box-shadow: none;
+            border: 1px solid var(--border-color);
             border-radius: 1.3rem;
             transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
         .glass-input {
-            background: var(--surface-color);
-            box-shadow: var(--nm-shadow-inset-sm);
-            border: var(--border-w) solid var(--border-color);
-            border-radius: 0.8rem;
-            transition: box-shadow 0.2s ease;
+            background: var(--surface-2);
+            box-shadow: none;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            transition: border-color 0.2s ease;
         }
         .glass-input:focus-within, .glass-input:focus {
-            box-shadow: var(--nm-shadow-flat-sm);
+            border-color: var(--text-secondary);
         }
         .glass-pane {
             background: var(--surface-color);
         }
         .glass-edge {
-            border: var(--border-w) solid var(--border-color);
+            border: 1px solid var(--border-color);
         }
 
         /* Bold flat display text */
-        .chrome-text{color:var(--text-primary);font-weight:900;}
+        .chrome-text{color:var(--text-primary);font-weight:800;}
 
         .btn-chrome {
             position: relative;
             overflow: hidden;
-            background: var(--accent-yellow);
-            box-shadow: var(--nm-shadow-flat-sm);
-            border: var(--border-w) solid var(--border-color);
-            color: var(--text-primary);
-            border-radius: 0.8rem;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            background: var(--accent);
+            box-shadow: none;
+            border: none;
+            color: #000;
+            font-weight: 700;
+            border-radius: 999px;
+            transition: transform 0.15s ease, background 0.15s ease;
         }
         .btn-chrome:hover {
-            transform: translate(-2px, -2px) rotate(-1deg);
-            box-shadow: 8px 8px 0 #1FE356;
+            transform: scale(1.03);
+            background: var(--accent-hover);
         }
         .btn-chrome:active {
-            box-shadow: var(--nm-shadow-inset-sm);
-            transform: translate(3px, 3px);
+            transform: scale(0.97);
         }
 
         .shine-sweep{position:relative;}
 
         .nav-blur {
-            background: var(--surface-color);
-            border-top: 2px solid var(--border-color);
-            box-shadow: 0 -4px 0 rgba(18,16,12,0.06);
+            background: #000000;
+            border-top: 1px solid var(--border-color);
+            box-shadow: none;
         }
-        .artist-photo { width:120px; height:120px; border-radius:50%; object-fit:cover; border:3px solid var(--border-color); box-shadow:var(--nm-shadow-flat); background:var(--surface-color); }
+        .artist-photo { width:120px; height:120px; border-radius:50%; object-fit:cover; border:none; box-shadow:0 8px 24px rgba(0,0,0,0.5); background:var(--surface-color); }
         @keyframes slideUp{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
         .animate-slide-up{animation:slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards}
 
 
-        /* ===== SPLASH SCREEN - MONOCHROME ===== */
-        #splash-screen {
-            position: fixed; inset: 0; z-index: 9999;
-            display: flex; flex-direction: column;
-            align-items: center; justify-content: center;
-            background: #12100C;
-            transition: opacity 0.6s ease, visibility 0.6s ease;
-        }
-        #splash-screen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-
-        .splash-rings {
-            position: relative;
-            width: 300px; height: 300px;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .splash-rings span {
-            position: absolute; width: 100%; height: 100%;
-            border-radius: 50%;
-            border: 2px solid rgba(255,87,20,0.35);
-            animation: splashWave 2.8s cubic-bezier(.4,0,.2,1) infinite;
-        }
-        .splash-rings span:nth-child(2) { animation-delay: .7s; }
-        .splash-rings span:nth-child(3) { animation-delay: 1.4s; }
-        .splash-rings span:nth-child(4) { animation-delay: 2.1s; }
-
-        @keyframes splashWave {
-            0% { transform: scale(.3); opacity: 0; }
-            15% { opacity: .7; }
-            100% { transform: scale(1.5); opacity: 0; }
-        }
-
-        .splash-disc {
-            position: absolute;
-            width: 200px; height: 200px;
-            border-radius: 50%;
-            background: repeating-radial-gradient(circle, rgba(255,87,20,0.08) 0px, rgba(255,87,20,0.08) 1px, transparent 2px, transparent 7px);
-            box-shadow: 0 0 0 3px rgba(255,87,20,0.25);
-            animation: splashSpin 7s linear infinite;
-        }
-        .splash-disc::before {
-            content: '';
-            position: absolute; inset: -10px;
-            border-radius: 50%;
-            background: conic-gradient(from 0deg, transparent, rgba(92,52,220,0.25), rgba(255,87,20,0.4), rgba(31,227,86,0.25), transparent);
-            animation: splashShimmer 3s linear infinite;
-            filter: blur(15px); z-index: -1;
-        }
-
-        @keyframes splashSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        @keyframes splashShimmer { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
-        .splash-logo-wrap {
-            position: relative;
-            width: 170px; height: 170px;
-            border-radius: 50%;
-            background: #FF5714;
-            border: 3px solid #12100C;
-            display: flex; align-items: center; justify-content: center;
-            overflow: hidden;
-            animation: splashPulse 2.4s ease-in-out infinite;
-            z-index: 2;
-        }
-        .splash-logo-wrap img {
-            width: 85%; height: 85%;
-            object-fit: cover;
-            border-radius: 50%;
-        }
-        .splash-logo-wrap::after {
-            content: '';
-            position: absolute; inset: 0;
-            border-radius: 50%;
-            background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.35) 48%, transparent 62%);
-            background-size: 250% 250%;
-            animation: sheenMove 4.5s ease-in-out infinite;
-            pointer-events: none;
-        }
-
-        @keyframes splashPulse {
-            0%, 100% { box-shadow: 0 0 0 6px rgba(255,87,20,0.12); }
-            50% { box-shadow: 0 0 0 10px rgba(255,87,20,0.22); }
-        }
-
-        .splash-title { margin-top: 30px; font-weight: 900; font-size: 1.1rem; letter-spacing: .04em; color: #FFFFFF; font-family: 'Archivo Black', sans-serif; }
-        .splash-sub { margin-top: 6px; font-size: .7rem; color: #FF5714; letter-spacing: .12em; text-transform: uppercase; opacity: .9; font-family: 'JetBrains Mono', monospace; }
-        .splash-bar { margin-top: 24px; width: 120px; height: 3px; border-radius: 2px; background: rgba(255,253,248,0.15); overflow: hidden; }
-        .splash-bar i { display: block; height: 100%; width: 40%; background: linear-gradient(90deg, transparent, #FF5714, transparent); animation: splashBar 1.4s ease-in-out infinite; }
-        @keyframes splashBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
 
         /* Premium Lyric Highlighting Styling */
         #lyrics-scroll-container {
@@ -308,13 +198,13 @@
             transform: scale(0.97);
         }
 
-        /* Neumorphic Equalizer & Slider styling */
+        /* Equalizer & Slider styling */
         .eq-slider {
             -webkit-appearance: none;
             width: 8px;
             height: 150px;
-            background: var(--bg-color);
-            box-shadow: var(--nm-shadow-inset-sm);
+            background: var(--surface-2);
+            box-shadow: none;
             border-radius: 4px;
             outline: none;
             writing-mode: bt-lr; /* IE */
@@ -323,18 +213,17 @@
         .eq-slider::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
-            width: 20px;
-            height: 20px;
+            width: 16px;
+            height: 16px;
             border-radius: 50%;
-            background: var(--bg-color);
-            box-shadow: var(--nm-shadow-flat-sm);
-            border: 2px solid var(--border-color);
+            background: var(--accent);
+            box-shadow: none;
+            border: none;
             cursor: pointer;
             transition: transform 0.1s;
         }
         .eq-slider::-webkit-slider-thumb:active {
             transform: scale(1.15);
-            box-shadow: var(--nm-shadow-inset-sm);
         }
 
         /* Rotating Thumbnail Animation for Mini Player */
@@ -418,21 +307,8 @@
         }
     </style>
 </head>
-<body class="h-[100dvh] w-full bg-transparent text-black overflow-hidden flex flex-col">
+<body class="h-[100dvh] w-full bg-transparent text-white overflow-hidden flex flex-col">
     <div class="app-bg"><span></span><span></span><span></span></div>
-
-    <div id="splash-screen">
-        <svg class="sticker-star" style="top:18%; left:14%; width:34px; height:34px;" viewBox="0 0 24 24" fill="#FF5714"><path d="M12 0l2.9 8.1L23 9l-6.5 5.6L18.5 23 12 18.3 5.5 23l2-8.4L1 9l8.1-.9z"/></svg>
-        <svg class="sticker-plus" style="top:22%; right:16%; width:24px; height:24px; transform:rotate(15deg);" viewBox="0 0 24 24" fill="#5C34DC"><path d="M10 0h4v10h10v4H14v10h-4V14H0v-4h10z"/></svg>
-        <svg class="sticker-speedlines" style="bottom:16%; left:10%; width:70px;" viewBox="0 0 70 30"><g stroke="#1FE356" stroke-width="4" stroke-linecap="round"><line x1="0" y1="5" x2="45" y2="5"/><line x1="0" y1="15" x2="60" y2="15"/><line x1="0" y1="25" x2="35" y2="25"/></g></svg>
-        <div class="splash-rings"><span></span><span></span><span></span><span></span>
-            <div class="splash-disc"></div>
-            <div class="splash-logo-wrap shine-sweep"><img src="/logo.png" alt="logo" onerror="this.style.display='none'" /></div>
-        </div>
-        <div class="splash-title chrome-text">SenXYZ Music</div>
-        <div class="splash-sub">Menyiapkan musikmu</div>
-        <div class="splash-bar"><i></i></div>
-    </div>
 
     <div class="flex-1 overflow-y-auto overflow-x-hidden pb-[140px] hide-scrollbar" id="main-area">
         <div id="view-home"></div>

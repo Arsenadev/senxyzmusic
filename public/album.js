@@ -6,13 +6,13 @@ var Album = {
             document.body.appendChild(div);
         }
         gid('album-container').innerHTML = `
-        <div id="album-modal" class="fixed inset-0 bg-[#FFFFFF] flex flex-col z-[100]" style="display:none; animation: slideUp 0.3s ease-out forwards;">
+        <div id="album-modal" class="fixed inset-0 bg-[#121212] flex flex-col z-[100]" style="display:none; animation: slideUp 0.3s ease-out forwards;">
             <div class="flex items-center gap-3 p-4 pt-safe bg-transparent absolute top-0 left-0 w-full z-[100]" id="album-header">
-                <button onclick="Album.close()" class="glass glass-hover rounded-full text-white p-3 active:scale-90 shadow-md bg-black/70 border-black"><i data-lucide="arrow-left" class="w-6 h-6"></i></button>
+                <button onclick="Album.close()" class="glass glass-hover rounded-full text-white p-3 active:scale-90 shadow-md bg-black/70 border-white/20"><i data-lucide="arrow-left" class="w-6 h-6"></i></button>
             </div>
             <div class="flex-1 overflow-y-auto hide-scrollbar pb-36 relative" id="album-content" onscroll="Album.handleScroll()">
                 <div class="flex justify-center mt-32">
-                    <div class="w-10 h-10 border-3 border-black/20 border-t-black rounded-full animate-spin"></div>
+                    <div class="w-10 h-10 border-3 border-white/15 border-t-black rounded-full animate-spin"></div>
                 </div>
             </div>
         </div>`;
@@ -23,7 +23,7 @@ var Album = {
         const h = gid('album-header');
         if (!h) return;
         if (c.scrollTop > 50) {
-            h.style.background = 'rgba(255, 253, 248, 0.92)';
+            h.style.background = 'rgba(18, 18, 18, 0.92)';
             ;
         } else {
             h.style.background = 'transparent';
@@ -36,14 +36,14 @@ var Album = {
         gid('album-modal').style.display='flex';
         gid('album-content').innerHTML = `
         <div class="flex justify-center mt-32">
-            <div class="w-10 h-10 border-3 border-black/20 border-t-black rounded-full animate-spin"></div>
+            <div class="w-10 h-10 border-3 border-white/15 border-t-black rounded-full animate-spin"></div>
         </div>`;
         
         fetch('/api/album?id=' + id)
         .then(res => res.json())
         .then(data => {
             if(!data.status || !data.result) {
-                gid('album-content').innerHTML = '<div class="p-6 text-center text-black/70 mt-20">Gagal memuat album</div>';
+                gid('album-content').innerHTML = '<div class="p-6 text-center text-white/70 mt-20">Gagal memuat album</div>';
                 return;
             }
             const a = data.result;
@@ -64,10 +64,10 @@ var Album = {
             let html = `
             <div class="relative w-full aspect-square md:aspect-video max-h-[50vh] overflow-hidden -mt-20 mb-6">
                 <img src="${im}" class="w-full h-full object-cover" />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#12100C] via-[#12100C]/60 to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/60 to-transparent"></div>
                 
                 <div class="absolute bottom-6 left-6 right-6 flex flex-col justify-end items-center text-center z-10">
-                    <img src="${im}" class="w-32 h-32 md:w-48 md:h-48 rounded-xl  object-cover border border-black/20 mb-4" onerror="this.src='${FI}'" />
+                    <img src="${im}" class="w-32 h-32 md:w-48 md:h-48 rounded-xl  object-cover border border-white/15 mb-4" onerror="this.src='${FI}'" />
                     <div>
                         <p class="text-[10px] font-bold text-white uppercase tracking-[0.2em] mb-1">ALBUM / PLAYLIST</p>
                         <h1 class="text-3xl md:text-5xl font-black text-white mb-2 leading-tight drop-shadow-md line-clamp-2">${es(a.title)}</h1>
@@ -81,7 +81,7 @@ var Album = {
                     <button onclick="Album.playAll('${id}')" class="bg-white hover:bg-gray-200 text-black w-14 h-14 rounded-full flex items-center justify-center active:scale-95 transition-all  shadow-white/20">
                         <i data-lucide="play" class="w-7 h-7 fill-current ml-1"></i>
                     </button>
-                    <button onclick="Album.importPlaylist('${id}', '${es(a.title).replace(/'/g, "\\'")}', '${im}')" class="text-black/70 hover:text-black p-3 rounded-full active:scale-95 bg-black/5 transition-all" title="Simpan sebagai Playlist Baru"><i data-lucide="download" class="w-6 h-6"></i></button><button onclick="Album.shuffleAll('${id}')" class="text-black/70 hover:text-black p-3 rounded-full active:scale-95 bg-black/5 transition-all" title="Acak (Shuffle)">
+                    <button onclick="Album.importPlaylist('${id}', '${es(a.title).replace(/'/g, "\\'")}', '${im}')" class="text-white/70 hover:text-white p-3 rounded-full active:scale-95 bg-white/10 transition-all" title="Simpan sebagai Playlist Baru"><i data-lucide="download" class="w-6 h-6"></i></button><button onclick="Album.shuffleAll('${id}')" class="text-white/70 hover:text-white p-3 rounded-full active:scale-95 bg-white/10 transition-all" title="Acak (Shuffle)">
                         <i data-lucide="shuffle" class="w-6 h-6"></i>
                     </button>
                 </div>`;
@@ -120,33 +120,33 @@ var Album = {
 
                     var numHtml = '';
                     if (isLoad) {
-                        numHtml = '<div class="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin mx-auto"></div>';
+                        numHtml = '<div class="w-4 h-4 border-2 border-white/20 border-t-transparent rounded-full animate-spin mx-auto"></div>';
                     } else if (isPlay) {
                         numHtml = '<div class="flex items-end justify-center gap-[2px] w-4 h-4 pb-0.5 mx-auto"><span class="w-[2px] bg-white rounded-full animate-eq-1"></span><span class="w-[2px] bg-white rounded-full animate-eq-2"></span><span class="w-[2px] bg-white rounded-full animate-eq-3"></span></div>';
                     } else if (isCur) {
-                        numHtml = '<i data-lucide="pause" class="w-4 h-4 text-black fill-current mx-auto"></i>';
+                        numHtml = '<i data-lucide="pause" class="w-4 h-4 text-white fill-current mx-auto"></i>';
                     } else {
                         numHtml = (i + 1);
                     }
 
-                    var rowBg = isPlay ? 'bg-black/8 border border-black/30 shadow-md' : (isCur ? 'bg-black/5 border border-black/25' : 'hover:bg-black/5 border border-transparent');
-                    var titleClass = isCur ? 'text-black font-bold' : 'text-black/90 font-medium';
+                    var rowBg = isPlay ? 'bg-white/10 border border-white/20 shadow-md' : (isCur ? 'bg-white/10 border border-white/15' : 'hover:bg-white/10 border border-transparent');
+                    var titleClass = isCur ? 'text-white font-bold' : 'text-white/90 font-medium';
 
                     html += `
                     <div onclick="Album.playSong('${id}', ${i})" class="flex items-center gap-3 p-3 rounded-xl cursor-pointer group active:scale-[0.98] transition-all ${rowBg}">
-                        <div class="w-6 text-center text-black/70 text-sm group-hover:text-black shrink-0">${numHtml}</div>
+                        <div class="w-6 text-center text-white/70 text-sm group-hover:text-white shrink-0">${numHtml}</div>
                         <img src="${sim}" class="w-10 h-10 rounded object-cover shadow-sm shrink-0" onerror="this.src='${FI}'" />
                         <div class="truncate flex-1 min-w-0 pr-4">
                             <p class="${titleClass} text-base truncate mb-0.5">${es(s.title)}</p>
-                            <p class="text-black/70 text-xs truncate">${es(s.artist)}</p>
+                            <p class="text-white/70 text-xs truncate">${es(s.artist)}</p>
                         </div>
-                        <div class="text-xs text-black/70 font-mono opacity-80 shrink-0">${es(s.duration)}</div>
-                        <button onclick="event.stopPropagation();showPlaylistPicker(S['album_'+'${id}'][${i}])" class="text-black/70 hover:text-black p-2 active:scale-90 opacity-0 group-hover:opacity-100 transition-opacity shrink-0"><i data-lucide="plus" class="w-5 h-5"></i></button>
+                        <div class="text-xs text-white/70 font-mono opacity-80 shrink-0">${es(s.duration)}</div>
+                        <button onclick="event.stopPropagation();showPlaylistPicker(S['album_'+'${id}'][${i}])" class="text-white/70 hover:text-white p-2 active:scale-90 opacity-0 group-hover:opacity-100 transition-opacity shrink-0"><i data-lucide="plus" class="w-5 h-5"></i></button>
                     </div>`;
                 });
                 html += '</div>';
             } else {
-                html += '<div class="text-center text-black/70 py-12"><i data-lucide="disc-3" class="w-16 h-16 mx-auto mb-4 opacity-20"></i><p>Tidak ada lagu di album ini</p></div>';
+                html += '<div class="text-center text-white/70 py-12"><i data-lucide="disc-3" class="w-16 h-16 mx-auto mb-4 opacity-20"></i><p>Tidak ada lagu di album ini</p></div>';
             }
 
             html += '</div>';
@@ -154,7 +154,7 @@ var Album = {
             lucide.createIcons();
         })
         .catch(e => {
-            gid('album-content').innerHTML = '<div class="p-6 text-center text-black/70 mt-20">Gagal: '+e.message+'</div>';
+            gid('album-content').innerHTML = '<div class="p-6 text-center text-white/70 mt-20">Gagal: '+e.message+'</div>';
         });
     },
     currentAlbumId: null,
@@ -182,11 +182,11 @@ var Album = {
 
             var numHtml = '';
             if (isLoad) {
-                numHtml = '<div class="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin mx-auto"></div>';
+                numHtml = '<div class="w-4 h-4 border-2 border-white/20 border-t-transparent rounded-full animate-spin mx-auto"></div>';
             } else if (isPlay) {
                 numHtml = '<div class="flex items-end justify-center gap-[2px] w-4 h-4 pb-0.5 mx-auto"><span class="w-[2px] bg-white rounded-full animate-eq-1"></span><span class="w-[2px] bg-white rounded-full animate-eq-2"></span><span class="w-[2px] bg-white rounded-full animate-eq-3"></span></div>';
             } else if (isCur) {
-                numHtml = '<i data-lucide="pause" class="w-4 h-4 text-black fill-current mx-auto"></i>';
+                numHtml = '<i data-lucide="pause" class="w-4 h-4 text-white fill-current mx-auto"></i>';
             } else {
                 numHtml = (i + 1);
             }
@@ -194,12 +194,12 @@ var Album = {
             var numEl = el.children[0];
             if (numEl) numEl.innerHTML = numHtml;
 
-            var rowBg = isPlay ? 'bg-black/8 border border-black/30 shadow-md' : (isCur ? 'bg-black/5 border border-black/25' : 'hover:bg-black/5 border border-transparent');
+            var rowBg = isPlay ? 'bg-white/10 border border-white/20 shadow-md' : (isCur ? 'bg-white/10 border border-white/15' : 'hover:bg-white/10 border border-transparent');
             el.className = 'flex items-center gap-3 p-3 rounded-xl cursor-pointer group active:scale-[0.98] transition-all ' + rowBg;
 
             var titleEl = el.querySelector('p');
             if (titleEl) {
-                titleEl.className = (isCur ? 'text-black font-bold' : 'text-black/90 font-medium') + ' text-base truncate mb-0.5';
+                titleEl.className = (isCur ? 'text-white font-bold' : 'text-white/90 font-medium') + ' text-base truncate mb-0.5';
             }
         }
         lucide.createIcons();
