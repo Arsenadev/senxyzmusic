@@ -45,11 +45,12 @@
             --surface-color: #FFFFFF;
             --text-primary: #12100C;
             --text-secondary: #5B564C;
-            --nm-shadow-flat: 4px 4px 0 #1FE356;
-            --nm-shadow-inset: 2px 2px 0 #1FE356;
-            --nm-shadow-flat-sm: 3px 3px 0 #1FE356;
-            --nm-shadow-inset-sm: 1px 1px 0 #1FE356;
+            --nm-shadow-flat: 7px 7px 0 #1FE356;
+            --nm-shadow-inset: 3px 3px 0 #1FE356;
+            --nm-shadow-flat-sm: 5px 5px 0 #1FE356;
+            --nm-shadow-inset-sm: 2px 2px 0 #1FE356;
             --border-color: #12100C;
+            --border-w: 3px;
             --accent-yellow: #FF5714;
             --accent-pink: #5C34DC;
             --accent-teal: #1FE356;
@@ -64,38 +65,42 @@
         .pb-safe { padding-bottom: env(safe-area-inset-bottom, 20px); }
         .pt-safe { padding-top: max(2.5rem, env(safe-area-inset-top)); }
         .fill-current { fill: currentColor; }
-        .filter-tab.active { background: var(--text-primary) !important; color: var(--bg-color) !important; box-shadow: var(--nm-shadow-flat-sm); }
+        .filter-tab.active { background: var(--text-primary) !important; color: var(--bg-color) !important; box-shadow: var(--nm-shadow-flat-sm); transform: rotate(-1.5deg); }
 
-        /* ===== Neobrutalist Design System ===== */
+        /* ===== Comic / Sticker Design System ===== */
         .app-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--bg-color);}
         .app-bg span{display:none;}
+
+        /* Sticker decoration shapes (star / plus / speed-lines) reused across screens */
+        .sticker-star, .sticker-plus { position: absolute; pointer-events: none; z-index: 5; filter: drop-shadow(2px 2px 0 #12100C); }
+        .sticker-speedlines { position: absolute; pointer-events: none; z-index: 1; opacity: 0.9; }
 
         .glass {
             background: var(--surface-color);
             box-shadow: var(--nm-shadow-flat);
-            border: 2px solid var(--border-color);
-            border-radius: 1.25rem;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: var(--border-w) solid var(--border-color);
+            border-radius: 1.1rem;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
         .glass-hover {
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
         .glass-hover:hover {
             box-shadow: var(--nm-shadow-inset);
-            transform: translate(2px, 2px);
+            transform: translate(3px, 3px) rotate(-0.5deg);
         }
         .glass-strong {
             background: var(--surface-color);
             box-shadow: var(--nm-shadow-flat);
-            border: 2px solid var(--border-color);
-            border-radius: 1.5rem;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: var(--border-w) solid var(--border-color);
+            border-radius: 1.3rem;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
         .glass-input {
             background: var(--surface-color);
             box-shadow: var(--nm-shadow-inset-sm);
-            border: 2px solid var(--border-color);
-            border-radius: 0.9rem;
+            border: var(--border-w) solid var(--border-color);
+            border-radius: 0.8rem;
             transition: box-shadow 0.2s ease;
         }
         .glass-input:focus-within, .glass-input:focus {
@@ -105,7 +110,7 @@
             background: var(--surface-color);
         }
         .glass-edge {
-            border: 2px solid var(--border-color);
+            border: var(--border-w) solid var(--border-color);
         }
 
         /* Bold flat display text */
@@ -116,18 +121,18 @@
             overflow: hidden;
             background: var(--accent-yellow);
             box-shadow: var(--nm-shadow-flat-sm);
-            border: 2px solid var(--border-color);
+            border: var(--border-w) solid var(--border-color);
             color: var(--text-primary);
-            border-radius: 0.9rem;
+            border-radius: 0.8rem;
             transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
         .btn-chrome:hover {
-            transform: translate(-1px, -1px);
-            box-shadow: 5px 5px 0 #1FE356;
+            transform: translate(-2px, -2px) rotate(-1deg);
+            box-shadow: 8px 8px 0 #1FE356;
         }
         .btn-chrome:active {
             box-shadow: var(--nm-shadow-inset-sm);
-            transform: translate(2px, 2px);
+            transform: translate(3px, 3px);
         }
 
         .shine-sweep{position:relative;}
@@ -380,6 +385,9 @@
     <div class="app-bg"><span></span><span></span><span></span></div>
 
     <div id="splash-screen">
+        <svg class="sticker-star" style="top:18%; left:14%; width:34px; height:34px;" viewBox="0 0 24 24" fill="#FF5714"><path d="M12 0l2.9 8.1L23 9l-6.5 5.6L18.5 23 12 18.3 5.5 23l2-8.4L1 9l8.1-.9z"/></svg>
+        <svg class="sticker-plus" style="top:22%; right:16%; width:24px; height:24px; transform:rotate(15deg);" viewBox="0 0 24 24" fill="#5C34DC"><path d="M10 0h4v10h10v4H14v10h-4V14H0v-4h10z"/></svg>
+        <svg class="sticker-speedlines" style="bottom:16%; left:10%; width:70px;" viewBox="0 0 70 30"><g stroke="#1FE356" stroke-width="4" stroke-linecap="round"><line x1="0" y1="5" x2="45" y2="5"/><line x1="0" y1="15" x2="60" y2="15"/><line x1="0" y1="25" x2="35" y2="25"/></g></svg>
         <div class="splash-rings"><span></span><span></span><span></span><span></span>
             <div class="splash-disc"></div>
             <div class="splash-logo-wrap shine-sweep"><img src="/logo.png" alt="logo" onerror="this.style.display='none'" /></div>

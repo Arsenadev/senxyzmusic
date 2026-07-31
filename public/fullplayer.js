@@ -72,7 +72,7 @@ var FullPlayer={
                     <button id="full-prev-btn" onclick="PV()" class="text-white/80 hover:text-white active:scale-90 w-11 h-11 rounded-full flex items-center justify-center transition-colors cursor-pointer" title="Lagu Sebelumnya">
                         <i data-lucide="skip-back" class="w-6 h-6 fill-current"></i>
                     </button>
-                    <button onclick="TP()" id="full-play-btn-wrap" class="relative bg-[#FF5714] text-black border-2 border-black rounded-full hover:scale-105 active:scale-95 transition-all cursor-pointer flex items-center justify-center w-16 h-16 sm:w-18 sm:h-18 shrink-0">
+                    <button onclick="TP()" id="full-play-btn-wrap" class="relative bg-[#FF5714] text-black border-[3px] border-black rounded-full hover:scale-105 active:scale-95 transition-all cursor-pointer flex items-center justify-center w-16 h-16 sm:w-18 sm:h-18 shrink-0">
                         <div id="full-play-btn" class="flex items-center justify-center">
                             <i data-lucide="play" class="w-8 h-8 fill-current ml-0.5"></i>
                         </div>

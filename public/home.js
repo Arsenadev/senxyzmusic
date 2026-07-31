@@ -34,10 +34,12 @@ var Home = {
         }).join('');
 
         gid('view-home').innerHTML = `
-        <div class="glass-pane border-b border-black/10 pt-12 pb-3 px-4 sticky top-0 z-20 bg-[#FFFFFF]/92">
+        <div class="glass-pane border-b border-black/10 pt-12 pb-3 px-4 sticky top-0 z-20 bg-[#FFFFFF]/92 relative overflow-hidden">
+            <svg class="sticker-star" style="top:8px; right:78px; width:22px; height:22px;" viewBox="0 0 24 24" fill="#FF5714"><path d="M12 0l2.9 8.1L23 9l-6.5 5.6L18.5 23 12 18.3 5.5 23l2-8.4L1 9l8.1-.9z"/></svg>
+            <svg class="sticker-plus" style="top:44px; right:36px; width:14px; height:14px; transform:rotate(12deg);" viewBox="0 0 24 24" fill="#5C34DC"><path d="M10 0h4v10h10v4H14v10h-4V14H0v-4h10z"/></svg>
             <div class="flex justify-between items-center mb-3">
                 <div>
-                    <h1 class="text-2xl md:text-3xl font-black chrome-text">SenXYZ Music</h1>
+                    <h1 class="text-2xl md:text-3xl font-black chrome-text" style="transform:rotate(-1deg); display:inline-block;">SenXYZ Music</h1>
                     <p class="text-[#6B6558] text-xs mt-0.5">Rekomendasi musik buat kamu</p>
                 </div>
                 <div class="flex items-center gap-2">
