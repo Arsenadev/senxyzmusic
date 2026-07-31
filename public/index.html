@@ -75,6 +75,43 @@
         .sticker-star, .sticker-plus { position: absolute; pointer-events: none; z-index: 5; filter: drop-shadow(2px 2px 0 #12100C); }
         .sticker-speedlines { position: absolute; pointer-events: none; z-index: 1; opacity: 0.9; }
 
+        .chip-sticker {
+            position: relative;
+            background: var(--surface-color);
+            border: var(--border-w) solid var(--border-color);
+            box-shadow: 4px 4px 0 #1FE356;
+            border-radius: 0.9rem;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .chip-sticker::after {
+            content: '';
+            position: absolute;
+            top: -1px; right: -1px;
+            width: 12px; height: 12px;
+            background: var(--bg-color);
+            border-left: var(--border-w) solid var(--border-color);
+            border-bottom: var(--border-w) solid var(--border-color);
+            border-bottom-left-radius: 6px;
+            clip-path: polygon(0 0, 100% 0, 100% 100%);
+        }
+        .chip-sticker.active {
+            background: var(--text-primary);
+            box-shadow: 4px 4px 0 #FF5714;
+        }
+        .chip-sticker.active::after { background: var(--text-primary); }
+        .chip-sticker:active { transform: translate(3px,3px) !important; box-shadow: 1px 1px 0 #1FE356; }
+        .chip-r1 { transform: rotate(-2deg); }
+        .chip-r2 { transform: rotate(1.5deg); }
+        .chip-r3 { transform: rotate(-1deg); }
+        .chip-r0 { transform: rotate(0.5deg); }
+
+        .icon-badge-pin {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 18px; height: 18px; border-radius: 50%;
+            border: 2px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
         .glass {
             background: var(--surface-color);
             box-shadow: var(--nm-shadow-flat);

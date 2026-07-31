@@ -22,13 +22,13 @@ var Home = {
     ],
 
     render() {
-        var chipsHtml = Home.categories.map(function(c) {
+        var chipsHtml = Home.categories.map(function(c, idx) {
             var isActive = (Home.activeCategory === c.name) || (!Home.activeCategory && c.name === 'Semua');
-            var btnStyle = isActive
-                ? 'bg-black text-black font-extrabold  shadow-white/20 border border-black scale-105'
-                : 'glass text-[#6B6558] hover:text-black hover:bg-black/5 border border-black/10 font-medium';
-            return '<button onclick="Home.selectCategory(\'' + c.name + '\')" class="home-chip-btn px-4 py-2 rounded-full text-xs whitespace-nowrap transition-all duration-500 ease-out flex items-center gap-1.5 cursor-pointer shrink-0 ' + btnStyle + '">' +
-                (c.icon ? '<i data-lucide="' + c.icon + '" class="w-3.5 h-3.5"></i>' : '') +
+            var rotClass = ['chip-r1','chip-r2','chip-r3','chip-r0'][idx % 4];
+            var iconBg = ['#FF5714','#5C34DC','#1FE356','#FF5714'][idx % 4];
+            var iconColor = (iconBg === '#1FE356') ? '#12100C' : '#FFFFFF';
+            return '<button onclick="Home.selectCategory(\'' + c.name + '\')" class="chip-sticker ' + rotClass + (isActive ? ' active' : '') + ' px-3.5 py-2 text-xs whitespace-nowrap flex items-center gap-2 cursor-pointer shrink-0 font-bold ' + (isActive ? 'text-white' : 'text-black') + '">' +
+                (c.icon ? '<span class="icon-badge-pin" style="background:' + iconBg + '; color:' + iconColor + ';"><i data-lucide="' + c.icon + '" class="w-2.5 h-2.5"></i></span>' : '') +
                 '<span>' + es(c.name) + '</span>' +
             '</button>';
         }).join('');
@@ -108,12 +108,11 @@ var Home = {
             Home.activeCategory = null;
             var bar = gid('home-category-bar');
             if (bar) {
-                bar.querySelectorAll('.home-chip-btn').forEach(function(btn, i) {
+                bar.querySelectorAll('.chip-sticker').forEach(function(btn, i) {
                     var c = Home.categories[i];
                     var isAct = (c && c.name === 'Semua');
-                    btn.className = 'home-chip-btn px-4 py-2 rounded-full text-xs whitespace-nowrap transition-all duration-200 flex items-center gap-1.5 cursor-pointer shrink-0 ' + (isAct
-                        ? 'bg-black text-black font-extrabold  shadow-white/20 border border-black scale-105'
-                        : 'glass text-[#6B6558] hover:text-black hover:bg-black/5 border border-black/10 font-medium');
+                    var rotClass = ['chip-r1','chip-r2','chip-r3','chip-r0'][i % 4];
+                    btn.className = 'chip-sticker ' + rotClass + (isAct ? ' active' : '') + ' px-3.5 py-2 text-xs whitespace-nowrap flex items-center gap-2 cursor-pointer shrink-0 font-bold ' + (isAct ? 'text-white' : 'text-black');
                 });
             }
             var defView = gid('home-default-view'), catView = gid('home-category-view');
@@ -128,12 +127,11 @@ var Home = {
 
         var bar = gid('home-category-bar');
         if (bar) {
-            bar.querySelectorAll('.home-chip-btn').forEach(function(btn, i) {
+            bar.querySelectorAll('.chip-sticker').forEach(function(btn, i) {
                 var c = Home.categories[i];
                 var isAct = (c && c.name === catName);
-                btn.className = 'home-chip-btn px-4 py-2 rounded-full text-xs whitespace-nowrap transition-all duration-200 flex items-center gap-1.5 cursor-pointer shrink-0 ' + (isAct
-                    ? 'bg-black text-black font-extrabold  shadow-white/20 border border-black scale-105'
-                    : 'glass text-[#6B6558] hover:text-black hover:bg-black/5 border border-black/10 font-medium');
+                var rotClass = ['chip-r1','chip-r2','chip-r3','chip-r0'][i % 4];
+                btn.className = 'chip-sticker ' + rotClass + (isAct ? ' active' : '') + ' px-3.5 py-2 text-xs whitespace-nowrap flex items-center gap-2 cursor-pointer shrink-0 font-bold ' + (isAct ? 'text-white' : 'text-black');
             });
         }
 
@@ -226,9 +224,9 @@ var Home = {
                 if (isLoad) {
                     playIconHtml = '<div class="w-7 h-7 rounded-full btn-chrome flex items-center justify-center shrink-0 ml-auto"><div class="w-3.5 h-3.5 border-2 border-black border-t-transparent rounded-full animate-spin"></div></div>';
                 } else if (isPlay) {
-                    playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-black flex items-center justify-center shrink-0 ml-auto  shadow-white/30 ring-2 ring-black scale-105"><div class="flex items-end justify-center gap-[2px] w-3.5 h-3.5 pb-0.5"><span class="w-[2px] bg-black rounded-full animate-eq-1"></span><span class="w-[2px] bg-black rounded-full animate-eq-2"></span><span class="w-[2px] bg-black rounded-full animate-eq-3"></span></div></div>';
+                    playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center shrink-0 ml-auto  shadow-white/30 ring-2 ring-black scale-105"><div class="flex items-end justify-center gap-[2px] w-3.5 h-3.5 pb-0.5"><span class="w-[2px] bg-black rounded-full animate-eq-1"></span><span class="w-[2px] bg-black rounded-full animate-eq-2"></span><span class="w-[2px] bg-black rounded-full animate-eq-3"></span></div></div>';
                 } else if (isCur) {
-                    playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-black flex items-center justify-center shrink-0 ml-auto border border-black"><i data-lucide="pause" class="w-3.5 h-3.5 fill-current"></i></div>';
+                    playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center shrink-0 ml-auto border border-black"><i data-lucide="pause" class="w-3.5 h-3.5 fill-current"></i></div>';
                 } else {
                     playIconHtml = '<div class="w-7 h-7 rounded-full bg-black/5 group-hover:bg-black/10 flex items-center justify-center shrink-0 ml-auto text-black transition-all"><i data-lucide="play" class="w-3.5 h-3.5 fill-current ml-0.5"></i></div>';
                 }
@@ -400,9 +398,9 @@ var Home = {
             if (isLoad) {
                 playIconHtml = '<div class="w-7 h-7 rounded-full btn-chrome flex items-center justify-center shrink-0 ml-auto"><div class="w-3.5 h-3.5 border-2 border-black border-t-transparent rounded-full animate-spin"></div></div>';
             } else if (isPlay) {
-                playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-black flex items-center justify-center shrink-0 ml-auto  shadow-white/30 ring-2 ring-black scale-105"><div class="flex items-end justify-center gap-[2px] w-3.5 h-3.5 pb-0.5"><span class="w-[2px] bg-black rounded-full animate-eq-1"></span><span class="w-[2px] bg-black rounded-full animate-eq-2"></span><span class="w-[2px] bg-black rounded-full animate-eq-3"></span></div></div>';
+                playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center shrink-0 ml-auto  shadow-white/30 ring-2 ring-black scale-105"><div class="flex items-end justify-center gap-[2px] w-3.5 h-3.5 pb-0.5"><span class="w-[2px] bg-black rounded-full animate-eq-1"></span><span class="w-[2px] bg-black rounded-full animate-eq-2"></span><span class="w-[2px] bg-black rounded-full animate-eq-3"></span></div></div>';
             } else if (isCur) {
-                playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-black flex items-center justify-center shrink-0 ml-auto border border-black"><i data-lucide="pause" class="w-3.5 h-3.5 fill-current"></i></div>';
+                playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center shrink-0 ml-auto border border-black"><i data-lucide="pause" class="w-3.5 h-3.5 fill-current"></i></div>';
             }
 
             var cardBg = isPlay ? 'bg-black/8 border border-white/40  shadow-white/5' : (isCur ? 'bg-black/5 border border-black/30' : 'glass glass-hover');
@@ -474,9 +472,9 @@ var Home = {
                 if (isLoad) {
                     playIconHtml = '<div class="w-7 h-7 rounded-full btn-chrome flex items-center justify-center shrink-0 ml-auto"><div class="w-3.5 h-3.5 border-2 border-black border-t-transparent rounded-full animate-spin"></div></div>';
                 } else if (isPlay) {
-                    playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-black flex items-center justify-center shrink-0 ml-auto  shadow-white/30 ring-2 ring-black scale-105"><div class="flex items-end justify-center gap-[2px] w-3.5 h-3.5 pb-0.5"><span class="w-[2px] bg-black rounded-full animate-eq-1"></span><span class="w-[2px] bg-black rounded-full animate-eq-2"></span><span class="w-[2px] bg-black rounded-full animate-eq-3"></span></div></div>';
+                    playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center shrink-0 ml-auto  shadow-white/30 ring-2 ring-black scale-105"><div class="flex items-end justify-center gap-[2px] w-3.5 h-3.5 pb-0.5"><span class="w-[2px] bg-black rounded-full animate-eq-1"></span><span class="w-[2px] bg-black rounded-full animate-eq-2"></span><span class="w-[2px] bg-black rounded-full animate-eq-3"></span></div></div>';
                 } else if (isCur) {
-                    playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-black flex items-center justify-center shrink-0 ml-auto border border-black"><i data-lucide="pause" class="w-3.5 h-3.5 fill-current"></i></div>';
+                    playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center shrink-0 ml-auto border border-black"><i data-lucide="pause" class="w-3.5 h-3.5 fill-current"></i></div>';
                 }
 
                 var cardBg = isPlay ? 'bg-black/8 border border-white/40  shadow-white/5' : (isCur ? 'bg-black/5 border border-black/30' : 'glass glass-hover');
@@ -518,9 +516,9 @@ var Home = {
             if (isLoad) {
                 playIconHtml = '<div class="w-7 h-7 rounded-full btn-chrome flex items-center justify-center shrink-0 ml-auto"><div class="w-3.5 h-3.5 border-2 border-black border-t-transparent rounded-full animate-spin"></div></div>';
             } else if (isPlay) {
-                playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-black flex items-center justify-center shrink-0 ml-auto  shadow-white/30 ring-2 ring-black scale-105"><div class="flex items-end justify-center gap-[2px] w-3.5 h-3.5 pb-0.5"><span class="w-[2px] bg-black rounded-full animate-eq-1"></span><span class="w-[2px] bg-black rounded-full animate-eq-2"></span><span class="w-[2px] bg-black rounded-full animate-eq-3"></span></div></div>';
+                playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center shrink-0 ml-auto  shadow-white/30 ring-2 ring-black scale-105"><div class="flex items-end justify-center gap-[2px] w-3.5 h-3.5 pb-0.5"><span class="w-[2px] bg-black rounded-full animate-eq-1"></span><span class="w-[2px] bg-black rounded-full animate-eq-2"></span><span class="w-[2px] bg-black rounded-full animate-eq-3"></span></div></div>';
             } else if (isCur) {
-                playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-black flex items-center justify-center shrink-0 ml-auto border border-black"><i data-lucide="pause" class="w-3.5 h-3.5 fill-current"></i></div>';
+                playIconHtml = '<div class="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center shrink-0 ml-auto border border-black"><i data-lucide="pause" class="w-3.5 h-3.5 fill-current"></i></div>';
             } else {
                 playIconHtml = '<div class="w-7 h-7 rounded-full bg-black/5 group-hover:bg-black/10 flex items-center justify-center shrink-0 ml-auto text-black transition-all"><i data-lucide="play" class="w-3.5 h-3.5 fill-current ml-0.5"></i></div>';
             }

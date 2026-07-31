@@ -58,10 +58,10 @@ var Search={
                     recBtn = '<div class="absolute bottom-1.5 right-1.5 btn-chrome rounded-full p-2  shadow-black/40"><div class="w-3.5 h-3.5 border-2 border-black border-t-transparent rounded-full animate-spin"></div></div>';
                     ringClass = 'ring-2 ring-white/60 scale-[1.02]  shadow-white/10';
                 } else if(isPlay) {
-                    recBtn = '<div class="absolute bottom-1.5 right-1.5 bg-black text-black rounded-full p-2  shadow-white/30 ring-2 ring-black scale-105"><div class="flex items-end justify-center gap-[2px] w-3.5 h-3.5 pb-0.5"><span class="w-[2px] bg-black rounded-full animate-eq-1"></span><span class="w-[2px] bg-black rounded-full animate-eq-2"></span><span class="w-[2px] bg-black rounded-full animate-eq-3"></span></div></div>';
+                    recBtn = '<div class="absolute bottom-1.5 right-1.5 bg-black text-white rounded-full p-2  shadow-white/30 ring-2 ring-black scale-105"><div class="flex items-end justify-center gap-[2px] w-3.5 h-3.5 pb-0.5"><span class="w-[2px] bg-black rounded-full animate-eq-1"></span><span class="w-[2px] bg-black rounded-full animate-eq-2"></span><span class="w-[2px] bg-black rounded-full animate-eq-3"></span></div></div>';
                     ringClass = 'ring-2 ring-black scale-[1.02]  shadow-white/20';
                 } else if(isCur) {
-                    recBtn = '<div class="absolute bottom-1.5 right-1.5 bg-black text-black rounded-full p-2  scale-105 border border-black"><i data-lucide="pause" class="w-3.5 h-3.5 fill-current"></i></div>';
+                    recBtn = '<div class="absolute bottom-1.5 right-1.5 bg-black text-white rounded-full p-2  scale-105 border border-black"><i data-lucide="pause" class="w-3.5 h-3.5 fill-current"></i></div>';
                     ringClass = 'ring-2 ring-white/60 shadow-md';
                 } else {
                     recBtn = '<div class="absolute bottom-1.5 right-1.5 btn-chrome rounded-full p-2  shadow-black/40 hover:scale-110 transition-all"><i data-lucide="play" class="w-3.5 h-3.5 fill-current ml-0.5"></i></div>';
@@ -95,9 +95,9 @@ var Search={
                 if (isLoad) {
                     btnHtml = '<div class="w-9 h-9 rounded-full btn-chrome flex items-center justify-center shrink-0  shadow-white/10 scale-105"><div class="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin"></div></div>';
                 } else if (isPlay) {
-                    btnHtml = '<div class="w-9 h-9 rounded-full bg-black text-black flex items-center justify-center shrink-0  shadow-white/30 ring-2 ring-black scale-105 transition-all"><div class="flex items-end justify-center gap-[2.5px] w-4 h-4 pb-0.5"><span class="w-[2.5px] bg-black rounded-full animate-eq-1"></span><span class="w-[2.5px] bg-black rounded-full animate-eq-2"></span><span class="w-[2.5px] bg-black rounded-full animate-eq-3"></span></div></div>';
+                    btnHtml = '<div class="w-9 h-9 rounded-full bg-black text-white flex items-center justify-center shrink-0  shadow-white/30 ring-2 ring-black scale-105 transition-all"><div class="flex items-end justify-center gap-[2.5px] w-4 h-4 pb-0.5"><span class="w-[2.5px] bg-black rounded-full animate-eq-1"></span><span class="w-[2.5px] bg-black rounded-full animate-eq-2"></span><span class="w-[2.5px] bg-black rounded-full animate-eq-3"></span></div></div>';
                 } else if (isCur) {
-                    btnHtml = '<div class="w-9 h-9 rounded-full bg-black text-black flex items-center justify-center shrink-0 shadow-md transition-all border border-black scale-105"><i data-lucide="pause" class="w-4 h-4 fill-current"></i></div>';
+                    btnHtml = '<div class="w-9 h-9 rounded-full bg-black text-white flex items-center justify-center shrink-0 shadow-md transition-all border border-black scale-105"><i data-lucide="pause" class="w-4 h-4 fill-current"></i></div>';
                 } else {
                     btnHtml = '<div class="w-8 h-8 rounded-full bg-black/5 hover:bg-black/5 flex items-center justify-center shrink-0 text-black/70 transition-all"><i data-lucide="play" class="w-3.5 h-3.5 fill-current ml-0.5"></i></div>';
                 }
@@ -137,10 +137,10 @@ var Search={
                         recBtn = '<div class="absolute bottom-1.5 right-1.5 btn-chrome rounded-full p-2  shadow-black/40"><div class="w-3.5 h-3.5 border-2 border-black border-t-transparent rounded-full animate-spin"></div></div>';
                         ringClass = 'ring-2 ring-white/60 scale-[1.02]  shadow-white/10';
                     } else if(isPlay) {
-                        recBtn = '<div class="absolute bottom-1.5 right-1.5 bg-black text-black rounded-full p-2  shadow-white/30 ring-2 ring-black scale-105"><div class="flex items-end justify-center gap-[2px] w-3.5 h-3.5 pb-0.5"><span class="w-[2px] bg-black rounded-full animate-eq-1"></span><span class="w-[2px] bg-black rounded-full animate-eq-2"></span><span class="w-[2px] bg-black rounded-full animate-eq-3"></span></div></div>';
+                        recBtn = '<div class="absolute bottom-1.5 right-1.5 bg-black text-white rounded-full p-2  shadow-white/30 ring-2 ring-black scale-105"><div class="flex items-end justify-center gap-[2px] w-3.5 h-3.5 pb-0.5"><span class="w-[2px] bg-black rounded-full animate-eq-1"></span><span class="w-[2px] bg-black rounded-full animate-eq-2"></span><span class="w-[2px] bg-black rounded-full animate-eq-3"></span></div></div>';
                         ringClass = 'ring-2 ring-black scale-[1.02]  shadow-white/20';
                     } else if(isCur) {
-                        recBtn = '<div class="absolute bottom-1.5 right-1.5 bg-black text-black rounded-full p-2  scale-105 border border-black"><i data-lucide="pause" class="w-3.5 h-3.5 fill-current"></i></div>';
+                        recBtn = '<div class="absolute bottom-1.5 right-1.5 bg-black text-white rounded-full p-2  scale-105 border border-black"><i data-lucide="pause" class="w-3.5 h-3.5 fill-current"></i></div>';
                         ringClass = 'ring-2 ring-white/60 shadow-md';
                     } else {
                         recBtn = '<div class="absolute bottom-1.5 right-1.5 btn-chrome rounded-full p-2  shadow-black/40 hover:scale-110 transition-all"><i data-lucide="play" class="w-3.5 h-3.5 fill-current ml-0.5"></i></div>';
@@ -230,9 +230,9 @@ var Search={
                 if (isLoad) {
                     btnHtml = '<div class="w-9 h-9 rounded-full btn-chrome flex items-center justify-center shrink-0  shadow-white/10 scale-105"><div class="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin"></div></div>';
                 } else if (isPlay) {
-                    btnHtml = '<div class="w-9 h-9 rounded-full bg-black text-black flex items-center justify-center shrink-0  shadow-white/30 ring-2 ring-black scale-105 transition-all"><div class="flex items-end justify-center gap-[2.5px] w-4 h-4 pb-0.5"><span class="w-[2.5px] bg-black rounded-full animate-eq-1"></span><span class="w-[2.5px] bg-black rounded-full animate-eq-2"></span><span class="w-[2.5px] bg-black rounded-full animate-eq-3"></span></div></div>';
+                    btnHtml = '<div class="w-9 h-9 rounded-full bg-black text-white flex items-center justify-center shrink-0  shadow-white/30 ring-2 ring-black scale-105 transition-all"><div class="flex items-end justify-center gap-[2.5px] w-4 h-4 pb-0.5"><span class="w-[2.5px] bg-black rounded-full animate-eq-1"></span><span class="w-[2.5px] bg-black rounded-full animate-eq-2"></span><span class="w-[2.5px] bg-black rounded-full animate-eq-3"></span></div></div>';
                 } else if (isCur) {
-                    btnHtml = '<div class="w-9 h-9 rounded-full bg-black text-black flex items-center justify-center shrink-0 shadow-md transition-all border border-black scale-105"><i data-lucide="pause" class="w-4 h-4 fill-current"></i></div>';
+                    btnHtml = '<div class="w-9 h-9 rounded-full bg-black text-white flex items-center justify-center shrink-0 shadow-md transition-all border border-black scale-105"><i data-lucide="pause" class="w-4 h-4 fill-current"></i></div>';
                 } else {
                     btnHtml = '<div class="w-8 h-8 rounded-full bg-black/5 hover:bg-black/5 flex items-center justify-center shrink-0 text-black/70 transition-all"><i data-lucide="play" class="w-3.5 h-3.5 fill-current ml-0.5"></i></div>';
                 }
