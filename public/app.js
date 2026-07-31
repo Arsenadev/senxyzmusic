@@ -650,7 +650,7 @@ var Library={
         if(!modal) {
             modal = document.createElement('div');
             modal.id = 'library-modal';
-            modal.className = 'fixed inset-0 bg-[#F4EFE4] flex flex-col z-[100]';
+            modal.className = 'fixed inset-0 bg-[#FFFFFF] flex flex-col z-[100]';
             modal.style.animation = 'slideUp 0.3s ease-out forwards';
             document.body.appendChild(modal);
         }

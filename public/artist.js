@@ -1,7 +1,7 @@
 var Artist={
     init(){
         gid('artist-container').innerHTML=`
-        <div id="artist-modal" class="fixed inset-0 bg-[#F4EFE4] flex flex-col z-30" style="display:none; animation: slideUp 0.3s ease-out forwards;">
+        <div id="artist-modal" class="fixed inset-0 bg-[#FFFFFF] flex flex-col z-30" style="display:none; animation: slideUp 0.3s ease-out forwards;">
             <div class="flex items-center gap-3 p-4 pt-safe bg-transparent absolute top-0 left-0 w-full z-[100] transition-all" id="artist-header">
                 <button onclick="Artist.close()" class="glass glass-hover rounded-full text-white p-3 active:scale-90 shadow-md bg-black/60 border-black"><i data-lucide="arrow-left" class="w-6 h-6"></i></button>
                 <h1 id="artist-name" class="text-xl font-black text-black truncate opacity-0 transition-opacity">Artist</h1>

@@ -34,7 +34,7 @@ var Home = {
         }).join('');
 
         gid('view-home').innerHTML = `
-        <div class="glass-pane border-b border-black/10 pt-12 pb-3 px-4 sticky top-0 z-20 bg-[#F4EFE4]/92">
+        <div class="glass-pane border-b border-black/10 pt-12 pb-3 px-4 sticky top-0 z-20 bg-[#FFFFFF]/92">
             <div class="flex justify-between items-center mb-3">
                 <div>
                     <h1 class="text-2xl md:text-3xl font-black chrome-text">SenXYZ Music</h1>

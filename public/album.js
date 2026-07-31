@@ -6,7 +6,7 @@ var Album = {
             document.body.appendChild(div);
         }
         gid('album-container').innerHTML = `
-        <div id="album-modal" class="fixed inset-0 bg-[#F4EFE4] flex flex-col z-[100]" style="display:none; animation: slideUp 0.3s ease-out forwards;">
+        <div id="album-modal" class="fixed inset-0 bg-[#FFFFFF] flex flex-col z-[100]" style="display:none; animation: slideUp 0.3s ease-out forwards;">
             <div class="flex items-center gap-3 p-4 pt-safe bg-transparent absolute top-0 left-0 w-full z-[100]" id="album-header">
                 <button onclick="Album.close()" class="glass glass-hover rounded-full text-white p-3 active:scale-90 shadow-md bg-black/70 border-black"><i data-lucide="arrow-left" class="w-6 h-6"></i></button>
             </div>

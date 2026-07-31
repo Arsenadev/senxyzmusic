@@ -56,8 +56,8 @@ var FullPlayer={
                     <span id="time-curr" class="text-[11px] text-[#6B6558] font-mono shrink-0 w-8 text-right font-semibold">0:00</span>
                     <div class="relative flex-1 h-1.5 bg-white/10 rounded-full flex items-center group cursor-pointer">
                         <input type="range" id="seek-bar" min="0" max="100" value="0" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" oninput="SK(this.value)" />
-                        <div id="full-progress" class="relative h-full bg-[#FFC933] rounded-full transition-all duration-75" style="width:0%;">
-                            <div class="absolute -right-1.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-[#FFC933] border border-black rounded-full shadow-md opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <div id="full-progress" class="relative h-full bg-[#FF5714] rounded-full transition-all duration-75" style="width:0%;">
+                            <div class="absolute -right-1.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-[#FF5714] border border-black rounded-full shadow-md opacity-0 group-hover:opacity-100 transition-opacity"></div>
                         </div>
                     </div>
                     <span id="time-dur" class="text-[11px] text-[#6B6558] font-mono shrink-0 w-8 font-semibold">0:00</span>
@@ -67,12 +67,12 @@ var FullPlayer={
                 <div class="flex items-center justify-between px-2 py-1">
                     <button id="full-shuffle-btn" onclick="SF()" class="relative text-[#6B6558] hover:text-white active:scale-90 w-11 h-11 rounded-full flex items-center justify-center transition-colors cursor-pointer" title="Acak (Shuffle)">
                         <i data-lucide="shuffle" class="w-5 h-5"></i>
-                        <span id="full-shuffle-dot" class="hidden absolute top-2 right-2 w-1.5 h-1.5 bg-[#FF3D7A] rounded-full"></span>
+                        <span id="full-shuffle-dot" class="hidden absolute top-2 right-2 w-1.5 h-1.5 bg-[#5C34DC] rounded-full"></span>
                     </button>
                     <button id="full-prev-btn" onclick="PV()" class="text-white/80 hover:text-white active:scale-90 w-11 h-11 rounded-full flex items-center justify-center transition-colors cursor-pointer" title="Lagu Sebelumnya">
                         <i data-lucide="skip-back" class="w-6 h-6 fill-current"></i>
                     </button>
-                    <button onclick="TP()" id="full-play-btn-wrap" class="relative bg-[#FFC933] text-black border-2 border-black rounded-full hover:scale-105 active:scale-95 transition-all cursor-pointer flex items-center justify-center w-16 h-16 sm:w-18 sm:h-18 shrink-0">
+                    <button onclick="TP()" id="full-play-btn-wrap" class="relative bg-[#FF5714] text-black border-2 border-black rounded-full hover:scale-105 active:scale-95 transition-all cursor-pointer flex items-center justify-center w-16 h-16 sm:w-18 sm:h-18 shrink-0">
                         <div id="full-play-btn" class="flex items-center justify-center">
                             <i data-lucide="play" class="w-8 h-8 fill-current ml-0.5"></i>
                         </div>

@@ -788,7 +788,7 @@ function deleteUserPlaylist(id){var pls=getUserPlaylists().filter(function(p){re
 function addToPlaylistById(playlistId,track){var pls=getUserPlaylists();var pl=pls.find(function(p){return p.id===playlistId;});if(!pl)return;if(pl.songs.length>=15){showToast('⚠️ Playlist penuh (Max 15)');return;}var exists=pl.songs.find(function(s){return s.videoId===track.videoId;});if(!exists){pl.songs.push({id:track.id,videoId:track.videoId,title:track.title,artist:track.artist,cover:track.cover,artistId:track.artistId||'',ytUrl:track.ytUrl});if(!pl.image&&pl.songs.length===1){pl.image=track.cover;}saveUserPlaylists(pls);showToast('✅ Ditambahkan ke '+pl.name);}else{showToast('⚠️ Sudah ada di playlist');}}
 function showToast(msg){var toast=document.createElement('div');toast.className='fixed bottom-24 left-1/2 -translate-x-1/2 bg-black text-black font-bold px-5 py-2.5 rounded-full  z-[999]';toast.style.animation='slideUp 0.3s ease-out forwards';toast.innerText=msg;document.body.appendChild(toast);setTimeout(function(){toast.remove();},2000);}
 function addCurrentToPlaylist(){if(!S.ct)return;var pls=getUserPlaylists();if(pls.length===0){showToast('⚠️ Belum ada playlist! Buat di Library dulu');return;}showPlaylistPicker(S.ct);}
-function showPlaylistPicker(track){var pls=getUserPlaylists();var popup=document.createElement('div');popup.className='fixed inset-0 z-[300] flex items-end justify-center bg-black/60';popup.onclick=function(e){if(e.target===popup)popup.remove();};var listHtml=pls.map(function(p){return'<button onclick="addToPlaylistById(\''+p.id+'\',S.ct);this.parentElement.parentElement.remove();" class="w-full text-left p-4 hover:bg-black/5 flex items-center gap-3 border-b border-black/10"><img src="'+(p.image||(p.songs.length>0?p.songs[0].cover:FI))+'" class="w-10 h-10 rounded object-cover" /><div><p class="font-medium text-black">'+p.name+'</p><p class="text-[#6B6558] text-xs">'+p.songs.length+' lagu</p></div></button>';}).join('');popup.innerHTML='<div class="bg-[#FFFDF8] w-full max-w-md rounded-t-3xl p-6 border-t-2 border-x-2 border-black" style="animation:slideUp 0.3s ease-out forwards;"><div class="w-10 h-1 bg-black/15 rounded-full mx-auto mb-4"></div><h3 class="font-bold text-black mb-3">Tambah ke Playlist</h3><div class="max-h-72 overflow-y-auto hide-scrollbar">'+listHtml+'</div><button onclick="this.parentElement.parentElement.remove()" class="w-full mt-3 py-3 border border-black/25 text-black rounded-full">Batal</button></div>';document.body.appendChild(popup);}
+function showPlaylistPicker(track){var pls=getUserPlaylists();var popup=document.createElement('div');popup.className='fixed inset-0 z-[300] flex items-end justify-center bg-black/60';popup.onclick=function(e){if(e.target===popup)popup.remove();};var listHtml=pls.map(function(p){return'<button onclick="addToPlaylistById(\''+p.id+'\',S.ct);this.parentElement.parentElement.remove();" class="w-full text-left p-4 hover:bg-black/5 flex items-center gap-3 border-b border-black/10"><img src="'+(p.image||(p.songs.length>0?p.songs[0].cover:FI))+'" class="w-10 h-10 rounded object-cover" /><div><p class="font-medium text-black">'+p.name+'</p><p class="text-[#6B6558] text-xs">'+p.songs.length+' lagu</p></div></button>';}).join('');popup.innerHTML='<div class="bg-[#FFFFFF] w-full max-w-md rounded-t-3xl p-6 border-t-2 border-x-2 border-black" style="animation:slideUp 0.3s ease-out forwards;"><div class="w-10 h-1 bg-black/15 rounded-full mx-auto mb-4"></div><h3 class="font-bold text-black mb-3">Tambah ke Playlist</h3><div class="max-h-72 overflow-y-auto hide-scrollbar">'+listHtml+'</div><button onclick="this.parentElement.parentElement.remove()" class="w-full mt-3 py-3 border border-black/25 text-black rounded-full">Batal</button></div>';document.body.appendChild(popup);}
 
 // ============================================================
 // EQUALIZER & SHARE CARD FEATURES
@@ -1004,7 +1004,7 @@ function openPlaybackSpeed() {
     var optionsHtml = speeds.map(function(sp) {
         var isSelected = currentSpeed === sp;
         var btnStyle = isSelected 
-            ? 'bg-[#FFC933] text-black font-bold border-black' 
+            ? 'bg-[#FF5714] text-black font-bold border-black' 
             : 'bg-black/5 hover:bg-black/5 text-black border-black/10';
         var label = sp === 1.0 ? '1.0x (Normal)' : sp + 'x';
         return '<button onclick="setPlaybackSpeed(' + sp + ')" class="w-full py-3.5 px-4 rounded-2xl border text-sm font-medium active:scale-98 transition-all flex items-center justify-between ' + btnStyle + '">' +
@@ -1278,8 +1278,8 @@ function downloadShareCard() {
     
     var grad = ctx.createLinearGradient(0, 0, 0, 800);
     var isLight = true;
-    grad.addColorStop(0, '#F4EFE4');
-    grad.addColorStop(1, '#EFE7D6');
+    grad.addColorStop(0, '#FFFFFF');
+    grad.addColorStop(1, '#F3F3F1');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 600, 800);
     ctx.strokeStyle = 'rgba(18,16,12,0.15)';
