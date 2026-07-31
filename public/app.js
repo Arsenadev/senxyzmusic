@@ -1,33 +1,18 @@
-// PWA - INSTALL PROMPT HANDLING
-var deferredInstallPrompt=null;
+// APK DOWNLOAD BUTTON
 var isStandaloneApp=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
-var isIOSDevice=/iPad|iPhone|iPod/.test(navigator.userAgent)&&!window.MSStream;
-window.addEventListener('beforeinstallprompt',function(e){
-    e.preventDefault();
-    deferredInstallPrompt=e;
-    var btn=document.getElementById('pwa-install-btn');
-    if(btn&&!isStandaloneApp)btn.classList.remove('hidden');
-});
-window.addEventListener('appinstalled',function(){
-    deferredInstallPrompt=null;
-    var btn=document.getElementById('pwa-install-btn');
-    if(btn)btn.classList.add('hidden');
-    if(typeof showToast==='function')showToast('✅ SenxyzMusic berhasil diinstall!');
-});
+var APK_DOWNLOAD_URL = '/downloads/senxyzmusic.apk';
 function installPWA(){
-    if(deferredInstallPrompt){
-        deferredInstallPrompt.prompt();
-        deferredInstallPrompt.userChoice.then(function(choice){
-            if(choice.outcome==='accepted'&&typeof showToast==='function')showToast('✅ Menginstall SenxyzMusic...');
-            deferredInstallPrompt=null;
-            var btn=document.getElementById('pwa-install-btn');
-            if(btn)btn.classList.add('hidden');
-        });
-    }else if(isIOSDevice){
-        if(typeof showToast==='function')showToast('📲 Tap ikon Bagikan lalu pilih "Add to Home Screen"');
-    }else{
-        if(typeof showToast==='function')showToast('⚠️ Aplikasi sudah terinstall atau tidak didukung browser ini');
+    if(isStandaloneApp){
+        if(typeof showToast==='function')showToast('✅ Kamu sudah pakai versi aplikasi');
+        return;
     }
+    if(typeof showToast==='function')showToast('⬇️ Mengunduh APK SenxyzMusic...');
+    var a=document.createElement('a');
+    a.href=APK_DOWNLOAD_URL;
+    a.download='senxyzmusic.apk';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
 }
 
 var App={
@@ -94,7 +79,7 @@ var App={
             </div>
             
             <button id="pwa-install-btn" onclick="installPWA()" class="${isStandaloneApp?'hidden ':''}w-full max-w-sm mx-auto btn-chrome font-bold py-4 rounded-full active:scale-95 transition-all text-center flex items-center justify-center gap-2 mb-3">
-                <i data-lucide="download" class="w-5 h-5"></i> Install Aplikasi
+                <i data-lucide="download" class="w-5 h-5"></i> Download APK
             </button>
 
             <a href="https://whatsapp.com/channel/0029VbCyzd99Bb5sXWGwGE29" target="_blank" class="block w-full max-w-sm mx-auto btn-chrome font-bold py-4 rounded-full active:scale-95 transition-all text-center">
