@@ -1,7 +1,7 @@
 {
   "name": "SenxyzMusic",
   "short_name": "SenxyzMusic",
-  "description": "SenxyzMusic - Streaming Musik YouTube dengan Lirik",
+  "description": "SenxyzMusic",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

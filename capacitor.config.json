@@ -1,6 +1,6 @@
 {
   "appId": "com.senxyz.music",
-  "appName": "SenXYZ Music",
+  "appName": "SenxyzMusic",
   "webDir": "public",
   "server": {
     "url": "https://www.senxyzmusic.biz.id",
