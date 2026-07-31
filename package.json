@@ -1,0 +1,24 @@
+{
+  "name": "senxyzmusic",
+  "private": true,
+  "version": "1.0.0",
+  "description": "SenXYZ Music - Web Music Player",
+  "scripts": {
+    "lint": "node --check public/app.js",
+    "dev": "node server.js",
+    "build": "echo 'No build required'",
+    "start": "node server.js",
+    "cap:add": "npx cap add android",
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android"
+  },
+  "dependencies": {
+    "axios": "^1.18.1",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/android": "^6.1.2"
+  }
+}

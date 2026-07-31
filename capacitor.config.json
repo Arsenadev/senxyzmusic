@@ -1,0 +1,12 @@
+{
+  "appId": "com.senxyz.music",
+  "appName": "SenXYZ Music",
+  "webDir": "public",
+  "server": {
+    "url": "https://www.senxyzmusic.biz.id",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
